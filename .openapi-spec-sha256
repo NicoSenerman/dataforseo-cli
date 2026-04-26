@@ -1,0 +1,19 @@
+# Pinned SHA-256 (hex) of the upstream DataForSEO OpenAPI YAML.
+#
+# Source URL:
+#   https://raw.githubusercontent.com/dataforseo/OpenApiDocumentation/refs/heads/master/openapi_specification.yaml
+#
+# This file is consumed by .github/workflows/drift.yml (FR-050). The nightly
+# drift detector compares the SHA-256 of the freshly-fetched spec to the value
+# below; if they differ, it opens (or comments on) a GitHub issue tagged
+# `drift` so a maintainer can refresh the registry.
+#
+# How to update (when drift is real and intentional):
+#   1. curl -fsSL <source-url> | shasum -a 256 | awk '{print $1}'
+#   2. Replace the digest line below with the new value.
+#   3. Run `make generate-registry` and re-record fixtures as needed.
+#   4. Commit alongside the registry/fixture changes.
+#
+# Lines starting with '#' and blank lines are ignored. The first non-comment
+# line is treated as the hex digest (lowercase, no prefix).
+0000000000000000000000000000000000000000000000000000000000000000

@@ -1,0 +1,3 @@
+# Placeholder file so //go:embed *.yaml has at least one match before any
+# category registry files land. Safe to delete once serp.yaml / labs.yaml /
+# backlinks.yaml are added.

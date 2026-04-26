@@ -1,0 +1,887 @@
+entries:
+  - category: content-analysis
+    subcommand:
+      - available-filters
+    path: content_analysis/available_filters
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: Here you will find all the necessary information about filters that can be used with Content Analysis API endpoints. ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"search\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - categories
+    path: content_analysis/categories
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: We use Google product and service categories. This endpoint will provide you with the full list of available categori...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"category_code\": null,\n            \"category_code_parent\": null,\n            \"category_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - category-trends
+      - live
+    path: content_analysis/category_trends/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with data on all citations in the target category for the indicated date range. for mo...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: category-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: target category code required field to obtain a full list of available categories, refer to the Categories endpoint
+        body_key: category_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range required field minimum value: 2022-10-31 date format: \"yyyy-mm-dd\" example: \"2019-01-15\""
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-group
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "time range which will be used to group the results optional field default value: month possible values: day, week, month"
+        body_key: date_group
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, today’s date will be used by defaul...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: initial-dataset-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: initial dataset filtering parameters optional field initial filtering parameters that apply to fields in the Search e...
+        body_key: initial_dataset_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-type
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "target page types optional field use this parameter to filter the dataset by page types possible values: \"ecommerce\",..."
+        body_key: page_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank values optional field you can use this parameter to ch...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "results grouping type optional field possible grouping types: as_is – returns data on all citations for the target ..."
+        body_key: search_mode
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"connotation_types\": null,\n            \"countries\": null,\n            \"date\": null,\n            \"languages\": null,\n            \"page_categories\": null,\n            \"page_types\": null,\n            \"rank\": null,\n            \"sentiment_connotations\": null,\n            \"text_categories\": null,\n            \"top_domains\": null,\n            \"total_count\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - id-list
+    path: content_analysis/id_list
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint is designed to provide you with a list of IDs and metadata for all Content Analysis tasks created withi...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "start time for filtering results required field if include_metadata is set to true, maximum value: a month from curre..."
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "finish time for filtering results required field maximum value: current datetime; must be specified in the UTC format..."
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-metadata
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: "include task metadata in the respond optional field default value: false"
+        body_key: include_metadata
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned task IDs optional field default value: 0 if you specify the 10 value, the fir..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "sorting by task execution time optional field possible values: \"asc\", \"desc\" default value: \"asc\""
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned task IDs optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"cost\": null,\n            \"datetime_done\": null,\n            \"datetime_posted\": null,\n            \"id\": null,\n            \"metadata\": null,\n            \"status\": null,\n            \"url\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - languages
+    path: content_analysis/languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: You will receive the list of languages by calling this API. As a response of the API server, you will receive JSON-en...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"country_iso_code\": null,\n            \"location_code\": null,\n            \"location_code_parent\": null,\n            \"location_name\": null,\n            \"location_type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - locations
+    path: content_analysis/locations
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: You will receive the list of locations by this API call. for more info please visit 'https://docs.dataforseo.com/v3/c...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"country_iso_code\": null,\n            \"location_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - phrase-trends
+      - live
+    path: content_analysis/phrase_trends/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with data on all citations of the target keyword for the indicated date range. for mor...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range required field date format: \"yyyy-mm-dd\" example: \"2019-01-15\""
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-group
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "time range which will be used to group the results optional field default value: month possible values: day, week, month"
+        body_key: date_group
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, today’s date will be used by defaul...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: initial-dataset-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: initial dataset filtering parameters optional field initial filtering parameters that apply to fields in the Search e...
+        body_key: initial_dataset_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "target keyword required field UTF-8 encoding the keywords will be converted to a lowercase format; Note: to match an ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword-fields
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target keyword fields and target keywords optional field use this parameter to filter the dataset by keywords that ce...
+        body_key: keyword_fields
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-type
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "target page types optional field use this parameter to filter the dataset by page types possible values: \"ecommerce\",..."
+        body_key: page_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank values optional field you can use this parameter to ch...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "results grouping type optional field possible grouping types: as_is – returns data on all citations for the target ..."
+        body_key: search_mode
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - type
+      - date
+      - rank
+      - top_domains
+      - sentiment_connotations
+      - connotation_types
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"connotation_types\": null,\n            \"countries\": null,\n            \"date\": null,\n            \"languages\": null,\n            \"page_categories\": null,\n            \"page_types\": null,\n            \"rank\": null,\n            \"sentiment_connotations\": null,\n            \"text_categories\": null,\n            \"top_domains\": null,\n            \"total_count\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - rating-distribution
+      - live
+    path: content_analysis/rating_distribution/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with rating distribution data for the keyword and other parameters specified in the re...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: initial-dataset-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: initial dataset filtering parameters optional field initial filtering parameters that apply to fields in the Search e...
+        body_key: initial_dataset_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "target keyword required field UTF-8 encoding the keywords will be converted to a lowercase format; Note: to match an ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword-fields
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target keyword fields and target keywords optional field use this parameter to filter the dataset by keywords that ce...
+        body_key: keyword_fields
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-type
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "target page types optional field use this parameter to filter the dataset by page types possible values: \"ecommerce\",..."
+        body_key: page_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: positive-connotation-threshold
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: positive connotation threshold optional field specified as the probability index threshold for positive sentiment rel...
+        body_key: positive_connotation_threshold
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank values optional field you can use this parameter to ch...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "results grouping type optional field possible grouping types: as_is – returns all citations for the target keyword ..."
+        body_key: search_mode
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sentiments-connotation-threshold
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: sentiment connotation threshold optional field specified as the probability index threshold for sentiment connotation...
+        body_key: sentiments_connotation_threshold
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"max\": null,\n            \"metrics\": null,\n            \"min\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - search
+      - live
+    path: content_analysis/search/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with detailed citation data available for the target keyword. for more info please vis...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "target keyword required field UTF-8 encoding the keywords will be converted to a lowercase format; Note: to match an ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword-fields
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target keyword fields and target keywords optional field use this parameter to filter the dataset by keywords that ce...
+        body_key: keyword_fields
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned citations optional field default value: 0 if you specify the 10 value, the fi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: offset token for subsequent requests optional field provided in the identical field of the response to each request; ...
+        body_key: offset_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-type
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "target page types optional field use this parameter to filter the dataset by page types possible values: \"ecommerce\",..."
+        body_key: page_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the domain_rank, and url_rank values optional field you can use...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "results grouping type optional field possible grouping types: as_is – returns all citations for the target keyword ..."
+        body_key: search_mode
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned citations optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - type
+      - url
+      - domain
+      - fetch_time
+      - score
+      - page_types
+      - content_info
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"offset_token\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - sentiment-analysis
+      - live
+    path: content_analysis/sentiment_analysis/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with sentiment analysis data for the citations available for the target keyword. for m...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: initial-dataset-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: initial dataset filtering parameters optional field initial filtering parameters that apply to fields in the Search e...
+        body_key: initial_dataset_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "target keyword required field UTF-8 encoding the keywords will be converted to a lowercase format; Note: to match an ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword-fields
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target keyword fields and target keywords optional field use this parameter to filter the dataset by keywords that ce...
+        body_key: keyword_fields
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-type
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "target page types optional field use this parameter to filter the dataset by page types possible values: \"ecommerce\",..."
+        body_key: page_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: positive-connotation-threshold
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: positive connotation threshold optional field specified as the probability index threshold for positive sentiment rel...
+        body_key: positive_connotation_threshold
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank values optional field you can use this parameter to ch...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sentiments-connotation-threshold
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: sentiment connotation threshold optional field specified as the probability index threshold for sentiment connotation...
+        body_key: sentiments_connotation_threshold
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"positive_connotation_distribution\": null,\n            \"sentiment_connotation_distribution\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: content-analysis
+    subcommand:
+      - summary
+      - live
+    path: content_analysis/summary/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with an overview of citation data available for the target keyword. for more info plea...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: initial-dataset-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: initial dataset filtering parameters optional field initial filtering parameters that apply to fields in the Search e...
+        body_key: initial_dataset_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "target keyword required field UTF-8 encoding the keywords will be converted to a lowercase format; Note: to match an ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword-fields
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target keyword fields and target keywords optional field use this parameter to filter the dataset by keywords that ce...
+        body_key: keyword_fields
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-type
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "target page types optional field use this parameter to filter the dataset by page types possible values: \"ecommerce\",..."
+        body_key: page_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: positive-connotation-threshold
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: positive connotation threshold optional field specified as the probability index threshold for positive sentiment rel...
+        body_key: positive_connotation_threshold
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank values optional field you can use this parameter to ch...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sentiments-connotation-threshold
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: sentiment connotation threshold optional field specified as the probability index threshold for sentiment connotation...
+        body_key: sentiments_connotation_threshold
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - type
+      - total_count
+      - rank
+      - top_domains
+      - sentiment_connotations
+      - connotation_types
+      - page_types
+      - countries
+      - languages
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"connotation_types\": null,\n            \"countries\": null,\n            \"languages\": null,\n            \"page_categories\": null,\n            \"page_types\": null,\n            \"rank\": null,\n            \"sentiment_connotations\": null,\n            \"text_categories\": null,\n            \"top_domains\": null,\n            \"total_count\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s

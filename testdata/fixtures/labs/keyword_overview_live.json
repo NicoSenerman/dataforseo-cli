@@ -1,0 +1,158 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.47 sec.",
+  "cost": 0.011,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "04242024-0000-0000-0000-000000000001",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "0.42 sec.",
+      "cost": 0.011,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "dataforseo_labs",
+        "google",
+        "keyword_overview",
+        "live"
+      ],
+      "data": {
+        "api": "dataforseo_labs",
+        "function": "keyword_overview",
+        "se_type": "google",
+        "keywords": [
+          "running shoes",
+          "trail runners",
+          "marathon training"
+        ],
+        "language_code": "en",
+        "location_code": 2840,
+        "include_serp_info": false,
+        "include_clickstream_data": false
+      },
+      "result": [
+        {
+          "se_type": "google",
+          "seed_keyword": null,
+          "location_code": 2840,
+          "language_code": "en",
+          "total_count": 3,
+          "items_count": 3,
+          "items": [
+            {
+              "se_type": "google",
+              "keyword": "running shoes",
+              "location_code": 2840,
+              "language_code": "en",
+              "search_partners": false,
+              "competition": 0.91,
+              "competition_level": "HIGH",
+              "cpc": 1.34,
+              "search_volume": 301000,
+              "low_top_of_page_bid": 0.52,
+              "high_top_of_page_bid": 2.17,
+              "categories": [10019, 13418],
+              "monthly_searches": [
+                {"year": 2026, "month": 3, "search_volume": 301000},
+                {"year": 2026, "month": 2, "search_volume": 246000},
+                {"year": 2026, "month": 1, "search_volume": 268000}
+              ],
+              "keyword_info": {
+                "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                "competition": 0.91,
+                "competition_level": "HIGH",
+                "cpc": 1.34,
+                "search_volume": 301000
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 74,
+                "detected_language": "en",
+                "is_another_language": false
+              },
+              "serp_info": null,
+              "avg_backlinks_info": null,
+              "search_intent_info": {
+                "main_intent": "commercial",
+                "foreign_intent": ["transactional", "informational"]
+              },
+              "keyword_difficulty": 74
+            },
+            {
+              "se_type": "google",
+              "keyword": "trail runners",
+              "location_code": 2840,
+              "language_code": "en",
+              "competition": 0.78,
+              "competition_level": "HIGH",
+              "cpc": 1.08,
+              "search_volume": 40500,
+              "low_top_of_page_bid": 0.41,
+              "high_top_of_page_bid": 1.72,
+              "categories": [10019],
+              "monthly_searches": [
+                {"year": 2026, "month": 3, "search_volume": 40500},
+                {"year": 2026, "month": 2, "search_volume": 33100}
+              ],
+              "keyword_info": {
+                "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                "competition": 0.78,
+                "competition_level": "HIGH",
+                "cpc": 1.08,
+                "search_volume": 40500
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 62,
+                "detected_language": "en",
+                "is_another_language": false
+              },
+              "search_intent_info": {
+                "main_intent": "commercial",
+                "foreign_intent": ["informational"]
+              },
+              "keyword_difficulty": 62
+            },
+            {
+              "se_type": "google",
+              "keyword": "marathon training",
+              "location_code": 2840,
+              "language_code": "en",
+              "competition": 0.54,
+              "competition_level": "MEDIUM",
+              "cpc": 0.92,
+              "search_volume": 22200,
+              "low_top_of_page_bid": 0.37,
+              "high_top_of_page_bid": 1.48,
+              "categories": [13418],
+              "monthly_searches": [
+                {"year": 2026, "month": 3, "search_volume": 22200},
+                {"year": 2026, "month": 2, "search_volume": 18100}
+              ],
+              "keyword_info": {
+                "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                "competition": 0.54,
+                "competition_level": "MEDIUM",
+                "cpc": 0.92,
+                "search_volume": 22200
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 58,
+                "detected_language": "en",
+                "is_another_language": false
+              },
+              "search_intent_info": {
+                "main_intent": "informational",
+                "foreign_intent": ["commercial"]
+              },
+              "keyword_difficulty": 58
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

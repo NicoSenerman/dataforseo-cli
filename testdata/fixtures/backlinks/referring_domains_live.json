@@ -1,0 +1,116 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "1.62 sec.",
+  "cost": 0.02011,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "06060606-0000-0000-0000-000000000000",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.49 sec.",
+      "cost": 0.02011,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "backlinks",
+        "referring_domains",
+        "live"
+      ],
+      "data": {
+        "api": "backlinks",
+        "function": "referring_domains",
+        "target": "example.com",
+        "limit": 100,
+        "offset": 0,
+        "backlinks_status_type": "live",
+        "include_subdomains": true,
+        "exclude_internal_backlinks": true
+      },
+      "result": [
+        {
+          "target": "example.com",
+          "total_count": 4821,
+          "items_count": 4,
+          "items": [
+            {
+              "type": "referring_domain",
+              "domain": "news.example-site.test",
+              "rank": 691,
+              "backlinks": 8421,
+              "first_seen": "2019-02-14 11:10:00 +00:00",
+              "lost_date": null,
+              "backlinks_spam_score": 4,
+              "broken_backlinks": 12,
+              "broken_pages": 3,
+              "referring_domains": 1280,
+              "referring_pages": 78,
+              "referring_ips": 1,
+              "referring_subnets": 1,
+              "dofollow": 7120,
+              "nofollow": 1301,
+              "country": "US"
+            },
+            {
+              "type": "referring_domain",
+              "domain": "blog.example-dev.test",
+              "rank": 578,
+              "backlinks": 1214,
+              "first_seen": "2022-08-09 14:21:42 +00:00",
+              "lost_date": null,
+              "backlinks_spam_score": 2,
+              "broken_backlinks": 1,
+              "broken_pages": 0,
+              "referring_domains": 322,
+              "referring_pages": 24,
+              "referring_ips": 1,
+              "referring_subnets": 1,
+              "dofollow": 1104,
+              "nofollow": 110,
+              "country": "GB"
+            },
+            {
+              "type": "referring_domain",
+              "domain": "forum.example-community.test",
+              "rank": 412,
+              "backlinks": 612,
+              "first_seen": "2021-11-14 22:11:02 +00:00",
+              "lost_date": null,
+              "backlinks_spam_score": 18,
+              "broken_backlinks": 41,
+              "broken_pages": 6,
+              "referring_domains": 198,
+              "referring_pages": 320,
+              "referring_ips": 1,
+              "referring_subnets": 1,
+              "dofollow": 140,
+              "nofollow": 472,
+              "country": "DE"
+            },
+            {
+              "type": "referring_domain",
+              "domain": "legacy.example-review.test",
+              "rank": 201,
+              "backlinks": 88,
+              "first_seen": "2017-02-01 08:00:00 +00:00",
+              "lost_date": "2026-02-11 04:12:00 +00:00",
+              "backlinks_spam_score": 22,
+              "broken_backlinks": 88,
+              "broken_pages": 12,
+              "referring_domains": 40,
+              "referring_pages": 9,
+              "referring_ips": 1,
+              "referring_subnets": 1,
+              "dofollow": 70,
+              "nofollow": 18,
+              "country": "CA"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

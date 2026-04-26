@@ -1,0 +1,53 @@
+# Release workflow (FR-037).
+#
+# Triggers on tags matching v*. Hands off to GoReleaser, which cross-compiles
+# the five target platforms (FR-035), generates the SHA-256 checksums file,
+# and creates the GitHub Release. Naming is locked to:
+#
+#   dfseo_<bare-version>_<os>_<arch>(.exe)?
+#   dfseo_<bare-version>_checksums.txt
+#
+# This is the contract scripts/install.sh and the compiled-in self-update
+# in cmd/dfseo/update.go depend on. Do not change it without bumping
+# update.go in lockstep.
+
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  goreleaser:
+    name: goreleaser
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # GoReleaser needs full history to compute the changelog window
+          # between tags.
+          fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Smoke build
+        run: |
+          go vet ./...
+          go build ./...
+
+      - name: Run GoReleaser
+        uses: goreleaser/goreleaser-action@v6
+        with:
+          distribution: goreleaser
+          version: '~> v2'
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,200 @@
+# OpenAPI drift detector (FR-050).
+#
+# Nightly job that re-fetches the upstream DataForSEO OpenAPI YAML and compares
+# its SHA-256 against the digest pinned in /.openapi-spec-sha256. On mismatch,
+# it opens a GitHub issue (or comments on the existing open one) so a
+# maintainer can refresh the registry, fixtures, and pinned hash.
+#
+# This workflow never runs at user-runtime — the shipped `dfseo` binary stays
+# self-contained (PRD §7). It is purely a CI watchdog.
+
+name: drift
+
+on:
+  schedule:
+    # 03:00 UTC nightly. Mid-night Europe / late-evening Americas keeps the
+    # issue waiting in the maintainer's morning inbox.
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  detect:
+    name: detect spec drift
+    runs-on: ubuntu-latest
+    env:
+      SPEC_URL: https://raw.githubusercontent.com/dataforseo/OpenApiDocumentation/refs/heads/master/openapi_specification.yaml
+      PINNED_FILE: .openapi-spec-sha256
+      ISSUE_TITLE_PREFIX: 'OpenAPI spec drift detected'
+      DRIFT_LABEL: drift
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch upstream spec
+        id: fetch
+        run: |
+          set -euo pipefail
+          # --fail trips on HTTP >=400 so a 404 doesn't masquerade as success.
+          # --location follows the redirect raw.githubusercontent.com may issue.
+          curl --fail --silent --show-error --location \
+            -o upstream.yaml \
+            "$SPEC_URL"
+          new_hash="$(sha256sum upstream.yaml | awk '{print $1}')"
+          fetched_at="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          bytes="$(wc -c < upstream.yaml | tr -d ' ')"
+          echo "new_hash=${new_hash}"       >> "$GITHUB_OUTPUT"
+          echo "fetched_at=${fetched_at}"   >> "$GITHUB_OUTPUT"
+          echo "bytes=${bytes}"             >> "$GITHUB_OUTPUT"
+          echo "Upstream sha256 = ${new_hash}"
+          echo "Upstream bytes  = ${bytes}"
+
+      - name: Read pinned hash
+        id: pinned
+        run: |
+          set -euo pipefail
+          if [ ! -f "$PINNED_FILE" ]; then
+            echo "Pinned-hash file ${PINNED_FILE} is missing." >&2
+            exit 1
+          fi
+          # First non-comment, non-blank line is the digest. Lowercase it so
+          # the comparison stays case-insensitive.
+          old_hash="$(grep -v '^[[:space:]]*#' "$PINNED_FILE" \
+            | grep -v '^[[:space:]]*$' \
+            | head -n 1 \
+            | tr -d '[:space:]' \
+            | tr 'A-Z' 'a-z')"
+          if [ -z "$old_hash" ]; then
+            echo "Could not parse a hex digest from ${PINNED_FILE}." >&2
+            exit 1
+          fi
+          echo "old_hash=${old_hash}" >> "$GITHUB_OUTPUT"
+          echo "Pinned   sha256 = ${old_hash}"
+
+      - name: Compare hashes
+        id: diff
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.pinned.outputs.old_hash }}" = "${{ steps.fetch.outputs.new_hash }}" ]; then
+            echo "drift=false" >> "$GITHUB_OUTPUT"
+            echo "No drift: hashes match."
+          else
+            echo "drift=true" >> "$GITHUB_OUTPUT"
+            echo "Drift detected:"
+            echo "  old: ${{ steps.pinned.outputs.old_hash }}"
+            echo "  new: ${{ steps.fetch.outputs.new_hash }}"
+          fi
+
+      - name: Ensure drift label exists
+        if: steps.diff.outputs.drift == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! gh label list --limit 200 --json name --jq '.[].name' | grep -Fxq "$DRIFT_LABEL"; then
+            gh label create "$DRIFT_LABEL" \
+              --description "Upstream DataForSEO OpenAPI spec changed" \
+              --color B60205
+          else
+            echo "Label '${DRIFT_LABEL}' already exists."
+          fi
+
+      - name: Open or update drift issue
+        if: steps.diff.outputs.drift == 'true'
+        uses: actions/github-script@v7
+        env:
+          OLD_HASH: ${{ steps.pinned.outputs.old_hash }}
+          NEW_HASH: ${{ steps.fetch.outputs.new_hash }}
+          FETCHED_AT: ${{ steps.fetch.outputs.fetched_at }}
+          BYTES: ${{ steps.fetch.outputs.bytes }}
+          SPEC_URL: ${{ env.SPEC_URL }}
+          TITLE_PREFIX: ${{ env.ISSUE_TITLE_PREFIX }}
+          DRIFT_LABEL: ${{ env.DRIFT_LABEL }}
+        with:
+          script: |
+            const oldHash    = process.env.OLD_HASH;
+            const newHash    = process.env.NEW_HASH;
+            const newPrefix  = newHash.slice(0, 12);
+            const fetchedAt  = process.env.FETCHED_AT;
+            const bytes      = process.env.BYTES;
+            const specUrl    = process.env.SPEC_URL;
+            const titlePrefix = process.env.TITLE_PREFIX;
+            const label      = process.env.DRIFT_LABEL;
+            const runUrl     = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+
+            const title = `${titlePrefix}: ${newPrefix}`;
+            const body = [
+              `Nightly drift detector observed a change in the upstream DataForSEO OpenAPI spec.`,
+              ``,
+              `| Field | Value |`,
+              `| --- | --- |`,
+              `| Old SHA-256 (pinned) | \`${oldHash}\` |`,
+              `| New SHA-256 (upstream) | \`${newHash}\` |`,
+              `| Fetched at (UTC) | ${fetchedAt} |`,
+              `| Spec size (bytes) | ${bytes} |`,
+              `| Source | [openapi_specification.yaml](${specUrl}) |`,
+              `| Workflow run | ${runUrl} |`,
+              ``,
+              `### Maintainer checklist`,
+              ``,
+              `- [ ] Inspect the upstream diff (\`git log\` on dataforseo/OpenApiDocumentation).`,
+              `- [ ] Run \`make generate-registry\` and review changes to \`registry/*.yaml\`.`,
+              `- [ ] Re-record affected fixtures under \`testdata/fixtures/\`.`,
+              `- [ ] Update the pinned hash in \`.openapi-spec-sha256\` to \`${newHash}\`.`,
+              `- [ ] Bump \`internal/version.OpenAPISpecSHA\` if the upstream commit moved (FR-049).`,
+              `- [ ] Note the drift in \`CHANGELOG.md\` if any user-visible behavior shifted.`,
+              ``,
+              `_This issue was opened automatically by \`.github/workflows/drift.yml\` (FR-050)._`,
+            ].join('\n');
+
+            // De-dupe: search open issues with the same title prefix. If we
+            // find one, leave a comment with the new diff instead of opening
+            // a fresh issue every night.
+            const { data: openIssues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: label,
+              per_page: 100,
+            });
+            const existing = openIssues.find(i => i.title.startsWith(titlePrefix));
+
+            if (existing) {
+              core.info(`Existing drift issue #${existing.number} found; commenting.`);
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: [
+                  `Drift still present on the next nightly run.`,
+                  ``,
+                  `- New SHA-256: \`${newHash}\``,
+                  `- Pinned SHA-256: \`${oldHash}\``,
+                  `- Fetched at: ${fetchedAt}`,
+                  `- Workflow run: ${runUrl}`,
+                ].join('\n'),
+              });
+            } else {
+              const { data: created } = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: [label],
+              });
+              core.info(`Opened drift issue #${created.number}: ${created.html_url}`);
+            }
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### OpenAPI drift detector"
+            echo ""
+            echo "- Pinned: \`${{ steps.pinned.outputs.old_hash }}\`"
+            echo "- Fetched: \`${{ steps.fetch.outputs.new_hash }}\`"
+            echo "- Drift: \`${{ steps.diff.outputs.drift }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

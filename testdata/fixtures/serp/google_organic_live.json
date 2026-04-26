@@ -1,0 +1,152 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "1.42 sec.",
+  "cost": 0.002,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "01010101-0000-0000-0000-000000000000",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.33 sec.",
+      "cost": 0.002,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "serp",
+        "google",
+        "organic",
+        "live",
+        "regular"
+      ],
+      "data": {
+        "api": "serp",
+        "function": "live",
+        "se": "google",
+        "se_type": "organic",
+        "language_code": "en",
+        "location_code": 2840,
+        "keyword": "pizza",
+        "device": "desktop",
+        "os": "windows",
+        "depth": 10
+      },
+      "result": [
+        {
+          "keyword": "pizza",
+          "type": "organic",
+          "se_domain": "google.com",
+          "location_code": 2840,
+          "language_code": "en",
+          "check_url": "https://www.google.com/search?q=pizza&num=10",
+          "datetime": "2026-04-24 12:00:00 +00:00",
+          "spell": null,
+          "item_types": [
+            "organic",
+            "people_also_ask"
+          ],
+          "se_results_count": 2450000000,
+          "items_count": 5,
+          "items": [
+            {
+              "type": "organic",
+              "rank_group": 1,
+              "rank_absolute": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[10]/div[1]/div[11]/div[1]/div[1]/div[1]/div[1]",
+              "domain": "en.wikipedia.org",
+              "title": "Pizza - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pizza",
+              "cache_url": null,
+              "breadcrumb": "https://en.wikipedia.org > wiki > Pizza",
+              "is_image": false,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "description": "Pizza is an Italian, specifically Neapolitan, dish typically consisting of a flat base of leavened wheat-based dough topped with tomato, cheese, and other ingredients, baked at a high temperature.",
+              "pre_snippets": null,
+              "extended_snippet": null,
+              "about_this_result": null,
+              "timestamp": null,
+              "rectangle": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 2,
+              "rank_absolute": 2,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[10]/div[1]/div[11]/div[1]/div[1]/div[2]/div[1]",
+              "domain": "www.dominos.example",
+              "title": "Order Pizza Online | Example Pizzeria",
+              "url": "https://www.example-pizza.test/order",
+              "cache_url": null,
+              "breadcrumb": "https://www.example-pizza.test > order",
+              "is_image": false,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "description": "Order your favorite pizza online for fast delivery or carryout. Build your own, pick a specialty, or use our deals builder.",
+              "pre_snippets": null,
+              "extended_snippet": null
+            },
+            {
+              "type": "organic",
+              "rank_group": 3,
+              "rank_absolute": 3,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[10]/div[1]/div[11]/div[1]/div[1]/div[3]/div[1]",
+              "domain": "www.example-recipes.test",
+              "title": "Homemade Pizza Recipe",
+              "url": "https://www.example-recipes.test/homemade-pizza",
+              "cache_url": null,
+              "breadcrumb": "https://www.example-recipes.test > homemade-pizza",
+              "is_image": false,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "description": "This homemade pizza recipe uses a simple 5-ingredient dough and your favorite toppings for an easy weeknight dinner.",
+              "pre_snippets": null,
+              "extended_snippet": null
+            },
+            {
+              "type": "people_also_ask",
+              "rank_group": 4,
+              "rank_absolute": 4,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[10]/div[1]/div[11]/div[1]/div[1]/div[4]/div[1]",
+              "domain": null,
+              "title": "People also ask",
+              "url": null,
+              "items": [
+                {
+                  "type": "people_also_ask_element",
+                  "title": "What is pizza made of?",
+                  "seed_question": null,
+                  "xpath": "/html[1]/body[1]/div[10]/div[1]/div[11]/div[1]/div[1]/div[4]/div[1]/g-accordion-expander[1]"
+                }
+              ]
+            },
+            {
+              "type": "organic",
+              "rank_group": 5,
+              "rank_absolute": 5,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[10]/div[1]/div[11]/div[1]/div[1]/div[5]/div[1]",
+              "domain": "www.example-guide.test",
+              "title": "The History of Pizza",
+              "url": "https://www.example-guide.test/history-of-pizza",
+              "cache_url": null,
+              "breadcrumb": "https://www.example-guide.test > history-of-pizza",
+              "is_image": false,
+              "is_video": false,
+              "is_featured_snippet": false,
+              "description": "From ancient flatbreads to the wood-fired ovens of Naples, this is the story of how pizza became the world's favorite dish.",
+              "pre_snippets": null,
+              "extended_snippet": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

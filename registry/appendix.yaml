@@ -1,0 +1,93 @@
+entries:
+  - category: appendix
+    subcommand:
+      - errors
+    path: appendix/errors
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint returns a list of possible DataForSEO API errors and general status codes. Below you will find a list o...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields:
+      - code
+      - message
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"code\": null,\n            \"message\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: appendix
+    subcommand:
+      - status
+    path: appendix/status
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this API you will receive detailed information about the current status of all our APIs and endpoints. You...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields:
+      - api
+      - status
+      - endpoints
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"api\": null,\n            \"endpoints\": null,\n            \"status\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: appendix
+    subcommand:
+      - user-data
+    path: appendix/user_data
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: You will receive detailed information about your API usage, prices, spending and other account details by calling thi...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields:
+      - login
+      - timezone
+      - money
+      - price
+      - rates
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"backlinks_subscription_expiry_date\": null,\n            \"llm_mentions_subscription_expiry_date\": null,\n            \"login\": null,\n            \"money\": null,\n            \"price\": null,\n            \"rates\": null,\n            \"timezone\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: appendix
+    subcommand:
+      - webhook-resend
+    path: appendix/webhook_resend
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: "Using this endpoint you can resend webhooks (pingbacks and postbacks) for up to 100 specified tasks. Note: Your accou..."
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: task identifier unique task identifier in our system in the UUID format you can specify up to 100 identifiers; each i...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s

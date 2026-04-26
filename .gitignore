@@ -1,0 +1,32 @@
+# Local planning docs — not part of the repo
+docs/
+INFO.md
+progress.json
+.research
+praxis-test.md
+
+# Build artifacts
+/dist/
+/bin/
+*.exe
+*.test
+*.out
+
+# Go
+vendor/
+*.prof
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Local dev / env
+.env
+.env.local
+*.log
+
+# Agent worktrees
+.claude/
+*.bak

@@ -1,0 +1,114 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "1.18 sec.",
+  "cost": 0.002,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "02020202-0000-0000-0000-000000000000",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.09 sec.",
+      "cost": 0.002,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "serp",
+        "bing",
+        "organic",
+        "live",
+        "regular"
+      ],
+      "data": {
+        "api": "serp",
+        "function": "live",
+        "se": "bing",
+        "se_type": "organic",
+        "language_code": "en",
+        "location_code": 2840,
+        "keyword": "cloud storage",
+        "device": "desktop",
+        "os": "windows",
+        "depth": 10
+      },
+      "result": [
+        {
+          "keyword": "cloud storage",
+          "type": "organic",
+          "se_domain": "bing.com",
+          "location_code": 2840,
+          "language_code": "en",
+          "check_url": "https://www.bing.com/search?q=cloud+storage&count=10",
+          "datetime": "2026-04-24 12:02:00 +00:00",
+          "spell": null,
+          "item_types": [
+            "organic",
+            "related_searches"
+          ],
+          "se_results_count": 174000000,
+          "items_count": 4,
+          "items": [
+            {
+              "type": "organic",
+              "rank_group": 1,
+              "rank_absolute": 1,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[1]/main[1]/ol[1]/li[1]",
+              "domain": "www.example-cloud.test",
+              "title": "Example Cloud Storage | Secure File Storage",
+              "url": "https://www.example-cloud.test/",
+              "breadcrumb": "https://www.example-cloud.test",
+              "is_image": false,
+              "is_video": false,
+              "description": "Store, share, and collaborate on files from anywhere with Example Cloud Storage. 15 GB free to start."
+            },
+            {
+              "type": "organic",
+              "rank_group": 2,
+              "rank_absolute": 2,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[1]/main[1]/ol[1]/li[2]",
+              "domain": "www.example-drive.test",
+              "title": "ExampleDrive - Online Storage for Teams",
+              "url": "https://www.example-drive.test/teams",
+              "breadcrumb": "https://www.example-drive.test > teams",
+              "is_image": false,
+              "is_video": false,
+              "description": "Business-ready cloud storage with granular access controls, audit logs, and compliance certifications."
+            },
+            {
+              "type": "organic",
+              "rank_group": 3,
+              "rank_absolute": 3,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[1]/main[1]/ol[1]/li[3]",
+              "domain": "www.example-wiki.test",
+              "title": "Cloud storage - Overview",
+              "url": "https://www.example-wiki.test/wiki/Cloud_storage",
+              "breadcrumb": "https://www.example-wiki.test > wiki > Cloud_storage",
+              "is_image": false,
+              "is_video": false,
+              "description": "Cloud storage is a model of computer data storage in which the digital data is stored on servers off-site."
+            },
+            {
+              "type": "related_searches",
+              "rank_group": 4,
+              "rank_absolute": 4,
+              "position": "left",
+              "xpath": "/html[1]/body[1]/div[1]/main[1]/ol[1]/li[4]",
+              "title": "Related searches",
+              "items": [
+                "best cloud storage 2026",
+                "free cloud storage",
+                "cloud storage for business"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

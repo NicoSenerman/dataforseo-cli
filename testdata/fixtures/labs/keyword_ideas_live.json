@@ -1,0 +1,171 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "1.12 sec.",
+  "cost": 0.0105,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "04242024-0000-0000-0000-000000000002",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.05 sec.",
+      "cost": 0.0105,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "dataforseo_labs",
+        "google",
+        "keyword_ideas",
+        "live"
+      ],
+      "data": {
+        "api": "dataforseo_labs",
+        "function": "keyword_ideas",
+        "se_type": "google",
+        "keywords": ["running shoes"],
+        "location_code": 2840,
+        "language_code": "en",
+        "include_seed_keyword": true,
+        "limit": 5
+      },
+      "result": [
+        {
+          "se_type": "google",
+          "seed_keyword": "running shoes",
+          "location_code": 2840,
+          "language_code": "en",
+          "total_count": 4821,
+          "items_count": 5,
+          "offset": 0,
+          "offset_token": "eyJvZmZzZXQiOjV9",
+          "items": [
+            {
+              "se_type": "google",
+              "keyword": "best running shoes",
+              "location_code": 2840,
+              "language_code": "en",
+              "keyword_info": {
+                "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                "competition": 0.72,
+                "competition_level": "HIGH",
+                "cpc": 1.27,
+                "search_volume": 110000
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 68,
+                "detected_language": "en"
+              },
+              "search_intent_info": {
+                "main_intent": "commercial"
+              },
+              "keyword_difficulty": 68,
+              "search_volume": 110000,
+              "cpc": 1.27,
+              "competition": 0.72
+            },
+            {
+              "se_type": "google",
+              "keyword": "running shoes for women",
+              "location_code": 2840,
+              "language_code": "en",
+              "keyword_info": {
+                "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                "competition": 0.88,
+                "competition_level": "HIGH",
+                "cpc": 1.44,
+                "search_volume": 74000
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 71,
+                "detected_language": "en"
+              },
+              "search_intent_info": {
+                "main_intent": "commercial"
+              },
+              "keyword_difficulty": 71,
+              "search_volume": 74000,
+              "cpc": 1.44,
+              "competition": 0.88
+            },
+            {
+              "se_type": "google",
+              "keyword": "trail running shoes",
+              "location_code": 2840,
+              "language_code": "en",
+              "keyword_info": {
+                "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                "competition": 0.81,
+                "competition_level": "HIGH",
+                "cpc": 1.19,
+                "search_volume": 49500
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 64,
+                "detected_language": "en"
+              },
+              "search_intent_info": {
+                "main_intent": "commercial"
+              },
+              "keyword_difficulty": 64,
+              "search_volume": 49500,
+              "cpc": 1.19,
+              "competition": 0.81
+            },
+            {
+              "se_type": "google",
+              "keyword": "running shoes for flat feet",
+              "location_code": 2840,
+              "language_code": "en",
+              "keyword_info": {
+                "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                "competition": 0.65,
+                "competition_level": "MEDIUM",
+                "cpc": 1.08,
+                "search_volume": 27100
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 55,
+                "detected_language": "en"
+              },
+              "search_intent_info": {
+                "main_intent": "commercial",
+                "foreign_intent": ["informational"]
+              },
+              "keyword_difficulty": 55,
+              "search_volume": 27100,
+              "cpc": 1.08,
+              "competition": 0.65
+            },
+            {
+              "se_type": "google",
+              "keyword": "cheap running shoes",
+              "location_code": 2840,
+              "language_code": "en",
+              "keyword_info": {
+                "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                "competition": 0.93,
+                "competition_level": "HIGH",
+                "cpc": 1.52,
+                "search_volume": 18100
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 60,
+                "detected_language": "en"
+              },
+              "search_intent_info": {
+                "main_intent": "transactional"
+              },
+              "keyword_difficulty": 60,
+              "search_volume": 18100,
+              "cpc": 1.52,
+              "competition": 0.93
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

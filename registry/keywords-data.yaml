@@ -1,0 +1,4515 @@
+entries:
+  - category: keywords-data
+    subcommand:
+      - bing
+      - audience-estimation
+      - industries
+    path: keywords_data/bing/audience_estimation/industries
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this API you will receive the list of industries with industry_id supported by Bing Ads Audience Estimatio...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"industry_id\": null,\n            \"industry_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - audience-estimation
+      - job-functions
+    path: keywords_data/bing/audience_estimation/job_functions
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this API you will receive the list of job functions with job_function_id supported by Bing Ads Audience Es...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"job_function_id\": null,\n            \"job_function_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - audience-estimation
+      - live
+    path: keywords_data/bing/audience_estimation/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint provides estimated audience size for an ad campaign based on specified targeting criteria. It returns d...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: age
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "selection of age ranges for targeting possible values: eighteen_to_twenty_four, fifty_to_sixty_four, sixty_five_and_a..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: bid
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "desired bid setting value in USD maximum value: 1000"
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: daily-budget
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "daily campaign budget value in USD maximum value: 10000"
+        body_key: daily_budget
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: gender
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "gender to target possible values: male, female, unknown"
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: industry
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: industry of LinkedIn profile targeting if you use this field, you can receive the list of available industry names wi...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: job-function
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: job function of LinkedIn profile targeting if you use this field, you can receive the list of available job function ...
+        body_key: job_function
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"currency\": null,\n            \"est_audience_size\": null,\n            \"est_clicks\": null,\n            \"est_cost_per_event\": null,\n            \"est_ctr\": null,\n            \"est_impressions\": null,\n            \"est_reach_audience_size\": null,\n            \"est_reach_impressions\": null,\n            \"est_spend\": null,\n            \"events_lost_to_bid\": null,\n            \"events_lost_to_budget\": null,\n            \"suggested_bid\": null,\n            \"suggested_budget\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - audience-estimation
+      - task
+    path: keywords_data/bing/audience_estimation/task_post
+    task_get_path: keywords_data/bing/audience_estimation/task_get
+    method: POST
+    mode: task
+    description: This endpoint provides estimated audience size for an ad campaign based on specified targeting criteria. It returns d...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: age
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "selection of age ranges for targeting possible values: eighteen_to_twenty_four, fifty_to_sixty_four, sixty_five_and_a..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: bid
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "desired bid setting value in USD maximum value: 1000"
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: daily-budget
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "daily campaign budget value in USD maximum value: 10000"
+        body_key: daily_budget
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: gender
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "gender to target possible values: male, female, unknown"
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: industry
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: industry of LinkedIn profile targeting if you use this field, you can receive the list of available industry names wi...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: job-function
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: job function of LinkedIn profile targeting if you use this field, you can receive the list of available job function ...
+        body_key: job_function
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - audience-estimation
+      - tasks-ready
+    path: keywords_data/bing/audience_estimation/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with the list of completed tasks, which haven’t been collected yet. If you...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keyword-performance
+      - live
+    path: keywords_data/bing/keyword_performance/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: You can receive a set of keyword performance stats for a group of keywords depending on the specified match type, loc...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: device
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: device type optional field specify this field if you want to get the data for a particular device typepossible values...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name you can receive the list of available...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: match
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "keywords match type optional field can take the following values: aggregate returns data across all match types; broa..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"keyword\": null,\n            \"keyword_kpi\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"month\": null,\n            \"year\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keyword-performance
+      - locations-and-languages
+    path: keywords_data/bing/keyword_performance/locations_and_languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: Using this endpoint you can get the full list of locations and languages supported in Keyword Performance endpoints o...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"available_locations\": null,\n            \"language_code\": null,\n            \"language_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keyword-performance
+      - task
+    path: keywords_data/bing/keyword_performance/task_post
+    task_get_path: keywords_data/bing/keyword_performance/task_get
+    method: POST
+    mode: task
+    description: You can receive a set of keyword performance stats for a group of keywords depending on the specified match type, loc...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: device
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: device type optional field specify this field if you want to get the data for a particular device typepossible values...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name you can receive the list of available...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: match
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "keywords match type optional field can take the following values: aggregate returns data across all match types; broa..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keyword-performance
+      - tasks-ready
+    path: keywords_data/bing/keyword_performance/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with the list of completed tasks, which haven’t been collected yet. If you...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"function\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keywords-for-keywords
+      - live
+    path: keywords_data/bing/keywords_for_keywords/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will select the relevant keywords for the specified ones. Set up to 200 keywords and get the results, w...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field minimal value: 24 months from today’s date; if you don’t specify t..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, data will be provided for the last 12...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: device
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: device type optional field specify this field if you want to get the data for a particular device type; possible valu...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: keywords required field you can specify the maximum of 200 keywords with each keyword containing no more than 100 cha...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords-negative
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: keywords negative array optional field These keywords will be ignored in the results array; You can specify a maximum...
+        body_key: keywords_negative
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: Bing search partners type optional field if you specify true, the results will be delivered for owned, operated, and ...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by search_volume, cpc, competition...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"categories\": null,\n            \"competition\": null,\n            \"cpc\": null,\n            \"device\": null,\n            \"keyword\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"monthly_searches\": null,\n            \"search_partners\": null,\n            \"search_volume\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keywords-for-keywords
+      - task
+    path: keywords_data/bing/keywords_for_keywords/task_post
+    task_get_path: keywords_data/bing/keywords_for_keywords/task_get
+    method: POST
+    mode: task
+    description: This endpoint will select relevant keywords for the specified terms. Set up to 200 keywords and get the results, whic...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field minimal value: 24 months from today’s date; if you don’t specify t..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, data will be provided for the last 12...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: device
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: device type optional field specify this field if you want to get the data for a particular device type; possible valu...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: keywords required field you can specify the maximum of 200 keywords with each keyword containing no more than 100 cha...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords-negative
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: keywords negative array optional field These keywords will be ignored in the results array; You can specify a maximum...
+        body_key: keywords_negative
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: Bing search partners type optional field if you specify true, the results will be delivered for owned, operated, and ...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by search_volume, cpc, competition...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keywords-for-keywords
+      - tasks-ready
+    path: keywords_data/bing/keywords_for_keywords/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with the list of completed tasks, which haven’t been collected yet. If you...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"function\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keywords-for-site
+      - live
+    path: keywords_data/bing/keywords_for_site/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with a list of keywords relevant to the specified URL along with their search volume f...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field minimal value: 24 months from today’s date; if you don’t specify t..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, data will be provided for the last 12...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: device
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: device type optional field specify this field if you want to get the data for a particular device typepossible values...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords-negative
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: keywords negative array optional field These keywords will be ignored in the results array; You can specify a maximum...
+        body_key: keywords_negative
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: Bing search partners type optional field if you specify true, the results will be delivered for owned, operated, and ...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by search_volume, cpc, competition...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: domain or URL required field the domain name or URL of the target website
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"categories\": null,\n            \"competition\": null,\n            \"cpc\": null,\n            \"device\": null,\n            \"keyword\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"monthly_searches\": null,\n            \"search_partners\": null,\n            \"search_volume\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keywords-for-site
+      - task
+    path: keywords_data/bing/keywords_for_site/task_post
+    task_get_path: keywords_data/bing/keywords_for_site/task_get
+    method: POST
+    mode: task
+    description: This endpoint will provide you with a list of keywords relevant to the specified website along with their search volu...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field minimal value: 24 months from today’s date; if you don’t specify t..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, data will be provided for the last 12...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: device
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: device type optional field specify this field if you want to get the data for a particular device type possible value...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords-negative
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: keywords negative array optional field These keywords will be ignored in the results array; You can specify a maximum...
+        body_key: keywords_negative
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: Bing search partners type optional field if you specify true, the results will be delivered for owned, operated, and ...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by search_volume, cpc, competition...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: domain or URL required field the URL of the webpage or the domain to scan for possible keywords
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - keywords-for-site
+      - tasks-ready
+    path: keywords_data/bing/keywords_for_site/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with the list of completed tasks, which haven’t been collected yet. If you...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"function\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - languages
+    path: keywords_data/bing/languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this API you will receive the list of languages supported by Bing Ads API. for more info please visit 'htt...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"language_code\": null,\n            \"language_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - locations
+    path: keywords_data/bing/locations
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this API you will receive the list of locations supported in Bing Ads API. for more info please visit 'htt...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"country_iso_code\": null,\n            \"location_code\": null,\n            \"location_code_parent\": null,\n            \"location_name\": null,\n            \"location_type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - search-volume
+      - live
+    path: keywords_data/bing/search_volume/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with search volume data for the last month, search volume trend for up to 24 past mont...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field minimal value: 24 months from today’s date if you don’t specify th..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, data will be provided for the last 12...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: device
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: device type optional field specify this field if you want to get the data for a particular device type; possible valu...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: Bing search partners type optional field if you specify true, the results will be delivered for owned, operated, and ...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by search_volume, cpc, competition...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"categories\": null,\n            \"competition\": null,\n            \"cpc\": null,\n            \"device\": null,\n            \"keyword\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"monthly_searches\": null,\n            \"search_partners\": null,\n            \"search_volume\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - search-volume
+      - task
+    path: keywords_data/bing/search_volume/task_post
+    task_get_path: keywords_data/bing/search_volume/task_get
+    method: POST
+    mode: task
+    description: This endpoint will provide you with search volume data for the last month, search volume trend for up to 24 past mont...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field if you don’t specify this field, data will be provided for the last ...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, data will be provided for the last 12...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: device
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: device type optional field specify this field if you want to get the data for a particular device typepossible values...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: Bing search partners type optional field if you specify true, the results will be delivered for owned, operated, and ...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by search_volume, cpc, competition...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - search-volume
+      - tasks-ready
+    path: keywords_data/bing/search_volume/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with the list of completed tasks, which haven’t been collected yet. If you...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"function\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - search-volume-history
+      - live
+    path: keywords_data/bing/search_volume_history/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with historical search volume data for up to 1000 keywords in one request. You can get...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field minimum value: 24 months back from today’s date maximum value: one d..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ending date of the time range optional field minimum value: two years back from today’s date; maximum value: one da..."
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: device
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: device types optional field specify this field if you want to get the data for a particular device types possible val...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: period
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: aggregates the returned data to a certain time period optional field specify this field if you want to get the data i...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"device\": null,\n            \"keyword\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"period\": null,\n            \"searches\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - search-volume-history
+      - locations-and-languages
+    path: keywords_data/bing/search_volume_history/locations_and_languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: |
+      QnkgY2FsbGluZyB0aGlzIEFQSSB5b3Ugd2lsbCByZWNlaXZlIHRoZSBsaXN0IG9mIGxvY2
+      F0aW9ucyBhbmQgbGFuZ3VhZ2VzIHN1cHBvcnRlZCBieSBCaW5nIOKAmFNlYXJjaCBWb2x1
+      bWUgSGlzdG9yeeKALi4u
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"available_locations\": null,\n            \"language_code\": null,\n            \"language_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - search-volume-history
+      - task
+    path: keywords_data/bing/search_volume_history/task_post
+    task_get_path: keywords_data/bing/search_volume_history/task_get
+    method: POST
+    mode: task
+    description: This endpoint will provide you with historical search volume data for up to 1000 keywords in one request. You can get...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field minimum value: two years back from today’s date maximum value: one d..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ending date of the time range optional field minimum value: two years back from today’s date; maximum value: one da..."
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: device
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: device types optional field specify this field if you want to get the data for a particular device types possible val...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name or location_coordinate if you use thi...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location required field if you don’t specify location_name or location_code if you use this fi...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code or location_coordinate if you...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: period
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: aggregates the returned data to a certain time period optional field specify this field if you want to get the data i...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - bing
+      - search-volume-history
+      - tasks-ready
+    path: keywords_data/bing/search_volume_history/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with the list of completed tasks, which haven’t been collected yet. If you...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - clickstream-data
+      - bulk-search-volume
+      - live
+    path: keywords_data/clickstream_data/bulk_search_volume/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: The Bulk Clickstream Search Volume endpoint of DataForSEO Keywords Data API is designed to provide clickstream-based ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "target keywords required field UTF-8 encoding maximum number of keywords you can specify in this array: 1000; each ke..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "location code required field if you don’t specify location_name Note: it is required to specify either location_nam..."
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "full name of the location required field if you don’t specify location_code Note: it is required to specify either ..."
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"location_code\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - clickstream-data
+      - dataforseo-search-volume
+      - live
+    path: keywords_data/clickstream_data/dataforseo_search_volume/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: for more info please visit 'https://docs.dataforseo.com/v3/keywords_data/clickstream_data/dataforseo_search_volume/li...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "target keywords required field UTF-8 encoding maximum number of keywords you can specify in this array: 1000 the keyw..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if don’t specify language_name you can receive the list of available lan...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if don’t specify language_code you can receive the list of avail...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name if you use this field, you can receiv...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code you can receive the list of a...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: use-clickstream
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: use clickstream data to provide results optional field if set to true, you will get DataForSEO search volume values b...
+        body_key: use_clickstream
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"use_clickstream\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - clickstream-data
+      - global-search-volume
+      - live
+    path: keywords_data/clickstream_data/global_search_volume/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: The Clickstream Global Search Volume endpoint of DataForSEO Keywords Data API is designed to provide clickstream-base...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "target keywords required field UTF-8 encoding maximum number of keywords you can specify in this array: 1000; each ke..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - clickstream-data
+      - locations-and-languages
+    path: keywords_data/clickstream_data/locations_and_languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: Using this endpoint you can get the full list of locations and languages supported in DataForSEO Clickstream Data API...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"available_languages\": null,\n            \"country_iso_code\": null,\n            \"location_code\": null,\n            \"location_code_parent\": null,\n            \"location_name\": null,\n            \"location_type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - dataforseo-trends
+      - demography
+      - live
+    path: keywords_data/dataforseo_trends/demography/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the demographic breakdown (by age and gender) of keyword popularity per each spec...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field if you don’t specify this field, the current day and month of the pr...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field the maximum number of keywords you can specify: 5 avoid symbols and special characters (e.g.,..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you don’t use this field, you will recieve global results if you use ...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you don’t use this field, you will recieve global results if ...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: time-range
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset time ranges optional field if you specify date_from or date_to parameters, this field will be ignored when set...
+        body_key: time_range
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: type of element
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"datetime\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"keywords\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - dataforseo-trends
+      - explore
+      - live
+    path: keywords_data/dataforseo_trends/explore/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the keyword popularity data from DataForSEO Trends. You can check keyword trends ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field if you don’t specify this field, the current day and month of the pr...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field the maximum number of keywords you can specify: 5 learn more about rules and limitations of k..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you don’t use this field, you will recieve global results if you use ...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you don’t use this field, you will recieve global results if ...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: time-range
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset time ranges optional field if you specify date_from or date_to parameters, this field will be ignored when set...
+        body_key: time_range
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: type of element
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - type
+      - title
+      - keywords
+      - data
+      - averages
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"datetime\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"keywords\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - dataforseo-trends
+      - merged-data
+      - live
+    path: keywords_data/dataforseo_trends/merged_data/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the keyword popularity data from DataForSEO Trends. In addition to keyword popula...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field if you don’t specify this field, the current day and month of the pr...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field the maximum number of keywords you can specify: 5 avoid symbols and special characters (e.g.,..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you don’t use this field, you will recieve global results if you use ...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you don’t use this field, you will recieve global results if ...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: time-range
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset time ranges optional field if you specify date_from or date_to parameters, this field will be ignored when set...
+        body_key: time_range
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: type of element
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"datetime\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"keywords\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - dataforseo-trends
+      - subregion-interests
+      - live
+    path: keywords_data/dataforseo_trends/subregion_interests/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with location-specific keyword popularity data from DataForSEO Trends. You can check k...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field if you don’t specify this field, the current day and month of the pr...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field the maximum number of keywords you can specify: 5 avoid symbols and special characters (e.g.,..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you don’t use this field, you will recieve global results if you use ...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you don’t use this field, you will recieve global results if ...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: time-range
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset time ranges optional field if you specify date_from or date_to parameters, this field will be ignored when set...
+        body_key: time_range
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: type of element
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"datetime\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"keywords\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - errors
+    path: keywords_data/errors
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: By calling this endpoint you will receive information about the Keywords Data API tasks that returned an error within...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: start time for filtering results optional field allows filtering results by the datetime parameter within the range o...
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: finish time for filtering results optional field allows filtering results by the datetime parameter within the range ...
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filtered-function
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: return tasks with a certain function use this field to obtain a list of tasks that returned an error filtered by a ce...
+        body_key: filtered_function
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned tasks optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned tasks that responded with an error optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"datetime\": null,\n            \"error_code\": null,\n            \"error_message\": null,\n            \"function\": null,\n            \"http_code\": null,\n            \"http_method\": null,\n            \"http_response\": null,\n            \"http_time\": null,\n            \"http_url\": null,\n            \"id\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - ad-traffic-by-keywords
+      - live
+    path: keywords_data/google_ads/ad_traffic_by_keywords/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: for more info please visit 'https://docs.dataforseo.com/v3/keywords_data/google_ads/ad_traffic_by_keywords/live/?bash'
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: bid
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: the maximum custom bid required field the collected data will be based on this value it stands for the price you are ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the forecasting time range required field if you specify date_to if you indicate date_from and date_...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-interval
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: forecasting date interval optional field if you specify date_interval, you don’t need to indicate date_from and dat...
+        body_key: date_interval
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the forecasting time range required field if you specify date_from if you indicate date_from and date_...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code optional field you can receive the list of available languages of the search engine with ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language optional field you can receive the list of available languages of the search engi...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you do not indicate the location, you will receive worldwide results, i...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location optional field if you do not indicate the location, you will receive worldwide results,...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you do not indicate the location, you will receive worldwide re...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: match
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "keywords match-type required field can take the following values: exact, broad, phrase"
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include Google search partners optional field if you specify true, the results will be delivered for owned, operated,...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by relevance, impressions, ctr, av...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"average_cpc\": null,\n            \"bid\": null,\n            \"clicks\": null,\n            \"cost\": null,\n            \"ctr\": null,\n            \"date_interval\": null,\n            \"impressions\": null,\n            \"keyword\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"match\": null,\n            \"search_partners\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - ad-traffic-by-keywords
+      - task
+    path: keywords_data/google_ads/ad_traffic_by_keywords/task_post
+    task_get_path: keywords_data/google_ads/ad_traffic_by_keywords/task_get
+    method: POST
+    mode: task
+    description: for more info please visit 'https://docs.dataforseo.com/v3/keywords_data/google_ads/ad_traffic_by_keywords/task_post/...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: bid
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: the maximum custom bid required field the collected data will be based on this value it stands for the price you are ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the forecasting time range required field if you specify date_to if you indicate date_from and date_...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-interval
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: forecasting date interval optional field if you specify date_interval, you don’t need to indicate date_from and dat...
+        body_key: date_interval
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the forecasting time range required field if you specify date_from if you indicate date_from and date_...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code optional field you can receive the list of available languages of the search engine with ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language optional field you can receive the list of available languages of the search engi...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you do not indicate the location, you will receive worldwide results, i...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location optional field if you do not indicate the location, you will receive worldwide results,...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you do not indicate the location, you will receive worldwide re...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: match
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "keywords match-type required field can take the following values: exact, broad, phrase"
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include Google search partners optional field if you specify true, the results will be delivered for owned, operated,...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by relevance, impressions, ctr, av...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - ad-traffic-by-keywords
+      - tasks-ready
+    path: keywords_data/google_ads/ad_traffic_by_keywords/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with a list of completed tasks, which haven’t been collected yet. If you u...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - keywords-for-keywords
+      - live
+    path: keywords_data/google_ads/keywords_for_keywords/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Note that Google Ads Keywords Data API is based on the latest version of the Google Ads API that has replaced legacy ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field date format: \"yyyy-mm-dd\" minimal value: 4 years from the current date..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ending date of the time range optional field Note: the indicated date cannot be greater than yesterday’s date; if y..."
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-adult-keywords
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include keywords associated with adult content optional field if set to true, adult keywords will be included in the ...
+        body_key: include_adult_keywords
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 20 The maximum number of characters for each ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code optional field you can receive the list of available languages of the search engine with ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language optional field you can receive the list of available languages of the search engi...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you do not indicate the location, you will receive worldwide results, i...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location optional field if you do not indicate the location, you will receive worldwide results,...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you do not indicate the location, you will receive worldwide re...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include Google search partners optional field if you specify true, the results will be delivered for owned, operated,...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by relevance, search_volume, compe...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - keyword
+      - search_volume
+      - cpc
+      - competition
+      - competition_index
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"competition\": null,\n            \"competition_index\": null,\n            \"cpc\": null,\n            \"high_top_of_page_bid\": null,\n            \"keyword\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"low_top_of_page_bid\": null,\n            \"monthly_searches\": null,\n            \"search_partners\": null,\n            \"search_volume\": null,\n            \"spell\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - keywords-for-keywords
+      - task
+    path: keywords_data/google_ads/keywords_for_keywords/task_post
+    task_get_path: keywords_data/google_ads/keywords_for_keywords/task_get
+    method: POST
+    mode: task
+    description: Note that Google Ads Keywords Data API is based on the latest version of the Google Ads API that has replaced legacy ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field date format: \"yyyy-mm-dd\" minimal value: 4 years from the current date..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ending date of the time range optional field Note: the indicated date cannot be greater than yesterday’s date; if y..."
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-adult-keywords
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include keywords associated with adult content optional field if set to true, adult keywords will be included in the ...
+        body_key: include_adult_keywords
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 20 The maximum number of characters for each ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code optional field you can receive the list of available languages of the search engine with ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language optional field you can receive the list of available languages of the search engi...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you do not indicate the location, you will receive worldwide results, i...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location optional field if you do not indicate the location, you will receive worldwide results,...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you do not indicate the location, you will receive worldwide re...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include Google search partners optional field if you specify true, the results will be delivered for owned, operated,...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by relevance, search_volume, compe...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "target website optional field specify a website or URL to get a list of keywords relevant to it; Note: if a website u..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - keywords-for-keywords
+      - tasks-ready
+    path: keywords_data/google_ads/keywords_for_keywords/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with a list of completed tasks, which haven’t been collected yet. If you u...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - keywords-for-site
+      - live
+    path: keywords_data/google_ads/keywords_for_site/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Note that Google Ads Keywords Data API is based on the latest version of the Google Ads API that has replaced legacy ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field date format: \"yyyy-mm-dd\" minimal value: 4 years from the current date..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ending date of the time range optional field Note: the indicated date cannot be greater than yesterday’s date; if y..."
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-adult-keywords
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include keywords associated with adult content optional field if set to true, adult keywords will be included in the ...
+        body_key: include_adult_keywords
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code optional field you can receive the list of available languages of the search engine with ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language optional field you can receive the list of available languages of the search engi...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you do not indicate the location, you will receive worldwide results, i...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location optional field if you do not indicate the location, you will receive worldwide results,...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you do not indicate the location, you will receive worldwide re...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include Google search partners optional field if you specify true, the results will be delivered for owned, operated,...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by relevance, search_volume, compe...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "domain or page required field the domain name of the target website or the url of the target page; note: to obtain ke..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target-type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "search keywords for site or for url optional field possible values: site, page; default value: page; if set to site, ..."
+        body_key: target_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - keyword
+      - search_volume
+      - cpc
+      - competition
+      - competition_index
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"competition\": null,\n            \"competition_index\": null,\n            \"cpc\": null,\n            \"high_top_of_page_bid\": null,\n            \"keyword\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"low_top_of_page_bid\": null,\n            \"monthly_searches\": null,\n            \"search_partners\": null,\n            \"search_volume\": null,\n            \"spell\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - keywords-for-site
+      - task
+    path: keywords_data/google_ads/keywords_for_site/task_post
+    task_get_path: keywords_data/google_ads/keywords_for_site/task_get
+    method: POST
+    mode: task
+    description: for more info please visit 'https://docs.dataforseo.com/v3/keywords_data/google_ads/keywords_for_site/task_post/?bash'
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field date format: \"yyyy-mm-dd\" minimal value: 4 years from the current date..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ending date of the time range optional field Note: the indicated date cannot be greater than yesterday’s date; if y..."
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-adult-keywords
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include keywords associated with adult content optional field if set to true, adult keywords will be included in the ...
+        body_key: include_adult_keywords
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code optional field you can receive the list of available languages of the search engine with ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language optional field you can receive the list of available languages of the search engi...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you do not indicate the location, you will receive worldwide results, i...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location optional field if you do not indicate the location, you will receive worldwide results,...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you do not indicate the location, you will receive worldwide re...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include Google search partners optional field if you specify true, the results will be delivered for owned, operated,...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field Use these parameters to sort the results by relevance, search_volume, compe...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "domain or page required field the domain name of the target website or the url of the target page; note: to obtain ke..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target-type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "search keywords for site or url optional field possible values: site, page; default value: page if set to site, keywo..."
+        body_key: target_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - keywords-for-site
+      - tasks-ready
+    path: keywords_data/google_ads/keywords_for_site/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with a list of completed tasks, which haven’t been collected yet. If you u...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - languages
+    path: keywords_data/google_ads/languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this API you will receive the list of languages supported by Keywords Data API. ‌ ‌‌As a response of...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"language_code\": null,\n            \"language_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - search-volume
+      - live
+    path: keywords_data/google_ads/search_volume/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Note that Google Ads Keywords Data API is based on the latest version of the Google Ads API that has replaced legacy ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field date format: \"yyyy-mm-dd\" minimal value: 4 years from the current date..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ending date of the time range optional field Note: the indicated date cannot be greater than the past month, Google A..."
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-adult-keywords
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include keywords associated with adult content optional field if set to true, adult keywords will be included in the ...
+        body_key: include_adult_keywords
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code optional field you can receive the list of available languages of the search engine with ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language optional field you can receive the list of available languages of the search engi...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you do not indicate the location, you will receive worldwide results, i...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location optional field if you do not indicate the location, you will receive worldwide results,...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you do not indicate the location, you will receive worldwide re...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include Google search partners optional field if you specify true, the results will be delivered for owned, operated,...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field use these parameters to sort the results by relevance, search_volume, compe...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - keyword
+      - search_volume
+      - cpc
+      - competition
+      - competition_index
+      - low_top_of_page_bid
+      - high_top_of_page_bid
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"competition\": null,\n            \"competition_index\": null,\n            \"cpc\": null,\n            \"high_top_of_page_bid\": null,\n            \"keyword\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"low_top_of_page_bid\": null,\n            \"monthly_searches\": null,\n            \"search_partners\": null,\n            \"search_volume\": null,\n            \"spell\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - search-volume
+      - task
+    path: keywords_data/google_ads/search_volume/task_post
+    task_get_path: keywords_data/google_ads/search_volume/task_get
+    method: POST
+    mode: task
+    description: Note that Google Ads Keywords Data API is based on the latest version of the Google Ads API that has replaced legacy ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field date format: \"yyyy-mm-dd\" minimal value: 4 years from the current date..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ending date of the time range optional field Note: the indicated date cannot be greater than the past month, Google A..."
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-adult-keywords
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include keywords associated with adult content optional field if set to true, adult keywords will be included in the ...
+        body_key: include_adult_keywords
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field The maximum number of keywords you can specify: 1000 The maximum number of characters for eac..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code optional field you can receive the list of available languages of the search engine with ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language optional field you can receive the list of available languages of the search engi...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code optional field if you do not indicate the location, you will receive worldwide results, i...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-coordinate
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: GPS coordinates of a location optional field if you do not indicate the location, you will receive worldwide results,...
+        body_key: location_coordinate
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you do not indicate the location, you will receive worldwide re...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-partners
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include Google search partners optional field if you specify true, the results will be delivered for owned, operated,...
+        body_key: search_partners
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: results sorting parameters optional field use these parameters to sort the results by relevance, search_volume, compe...
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - search-volume
+      - tasks-ready
+    path: keywords_data/google_ads/search_volume/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with a list of completed tasks, which haven’t been collected yet. If you u...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - status
+    path: keywords_data/google_ads/status
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this endpoint, you will know if Google updated keyword data for the previous month. Generally, Google upda...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"actual_data\": null,\n            \"date_update\": null,\n            \"last_month_in_monthly_searches\": null,\n            \"last_year_in_monthly_searches\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-trends
+      - categories
+    path: keywords_data/google_trends/categories
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this API you will receive the list of categories supported by Google Trends API. ‌ ‌‌As a response o...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"category_code\": null,\n            \"category_code_parent\": null,\n            \"category_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-trends
+      - explore
+      - live
+    path: keywords_data/google_trends/explore/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the keyword popularity data from the ‘Explore’ feature of Google Trends. You ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: category-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: google trends search category optional field if you don’t specify this field, the 0 value will be applied by defaul...
+        body_key: category_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field if you don’t specify this field, the current day and month of the pr...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: item-types
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: types of items returned optional field to speed up the execution of the request, specify one item at a time; possible...
+        body_key: item_types
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field the maximum number of keywords you can specify: 5 the maximum number of characters you can sp..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "search engine language code optional field default value: en if you use this field, you don’t need to specify langu..."
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "full name of search engine language optional field default value: English if you use this field, you don’t need to ..."
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine location code optional field if you don’t use this field, you will recieve global results if you use ...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you don’t use this field, you will recieve global results if ...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: time-range
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset time ranges optional field if you specify date_from or date_to parameters, this field will be ignored when set...
+        body_key: time_range
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: type of element
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - type
+      - title
+      - keywords
+      - position
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"check_url\": null,\n            \"datetime\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"keywords\": null,\n            \"language_code\": null,\n            \"location_code\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-trends
+      - explore
+      - task
+    path: keywords_data/google_trends/explore/task_post
+    task_get_path: keywords_data/google_trends/explore/task_get
+    method: POST
+    mode: task
+    description: This endpoint will provide you with the keyword popularity data from the ‘Explore’ feature of Google Trends. You ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: category-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: google trends search category optional field if you don’t specify this field, the 0 value will be applied by defaul...
+        body_key: category_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field if you don’t specify this field, the current day and month of the pr...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: item-types
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: types of items returned optional field to speed up the execution of the request, specify one item at a time; possible...
+        body_key: item_types
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "keywords required field the maximum number of keywords you can specify: 5 the maximum number of characters you can sp..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "search engine language code optional field default value: en if you use this field, you don’t need to specify langu..."
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "full name of search engine language optional field default value: English if you use this field, you don’t need to ..."
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine location code optional field if you don’t use this field, you will recieve global results if you use ...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location optional field if you don’t use this field, you will recieve global results if ...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: time-range
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset time ranges optional field if you specify date_from or date_to parameters, this field will be ignored when set...
+        body_key: time_range
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: type of element
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-trends
+      - explore
+      - tasks-ready
+    path: keywords_data/google_trends/explore/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint is designed to provide you with a list of completed tasks, which haven’t been collected yet. If you u...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-trends
+      - languages
+    path: keywords_data/google_trends/languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this API you will receive the list of languages supported by Google Trends API. ‌ ‌‌As a response of...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"language_code\": null,\n            \"language_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - id-list
+    path: keywords_data/id_list
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint is designed to provide you with a list of IDs and metadata for all Keywords Data tasks created within t...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "start time for filtering results required field if include_metadata is set to true, maximum value: a month from curre..."
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "finish time for filtering results required field maximum value: current datetime; must be specified in the UTC format..."
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-metadata
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: "include task metadata in the respond optional field default value: false"
+        body_key: include_metadata
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned task IDs optional field default value: 0 if you specify the 10 value, the fir..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "sorting by task execution time optional field possible values: \"asc\", \"desc\" default value: \"asc\""
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned task IDs optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"cost\": null,\n            \"datetime_done\": null,\n            \"datetime_posted\": null,\n            \"id\": null,\n            \"metadata\": null,\n            \"status\": null,\n            \"url\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - dataforseo-trends
+      - locations
+    path: keywords_data/dataforseo_trends/locations/{country}
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: You will receive the list of DataForSEO Trends locations by calling this API. You can filter the list of locations by...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params:
+      - name: country
+        required: false
+        help: "country ISO code optional field specify the ISO code if you want to filter the list of locations by country example: us"
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"country_iso_code\": null,\n            \"geo_id\": null,\n            \"location_code\": null,\n            \"location_code_parent\": null,\n            \"location_name\": null,\n            \"location_type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-ads
+      - locations
+    path: keywords_data/google_ads/locations/{country}
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: We use Google Geographical Targeting. You can refer to Google Ads Target Types page to review the full list of possib...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params:
+      - name: country
+        required: false
+        help: "country ISO code optional field specify the ISO code if you want to filter the list of locations by country example: us"
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"country_iso_code\": null,\n            \"location_code\": null,\n            \"location_code_parent\": null,\n            \"location_name\": null,\n            \"location_type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: keywords-data
+    subcommand:
+      - google-trends
+      - locations
+    path: keywords_data/google_trends/locations/{country}
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: for more info please visit 'https://docs.dataforseo.com/v3/keywords_data/google_trends/locations/?bash'
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params:
+      - name: country
+        required: false
+        help: "country ISO code optional field specify the ISO code if you want to filter the list of locations by country example: us"
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"country_iso_code\": null,\n            \"geo_id\": null,\n            \"location_code\": null,\n            \"location_code_parent\": null,\n            \"location_name\": null,\n            \"location_type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s

@@ -1,0 +1,111 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "2.05 sec.",
+  "cost": 0.002,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "03030303-0000-0000-0000-000000000000",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.95 sec.",
+      "cost": 0.002,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "serp",
+        "youtube",
+        "organic",
+        "live",
+        "regular"
+      ],
+      "data": {
+        "api": "serp",
+        "function": "live",
+        "se": "youtube",
+        "se_type": "organic",
+        "language_code": "en",
+        "location_code": 2840,
+        "keyword": "golang tutorial",
+        "depth": 50
+      },
+      "result": [
+        {
+          "keyword": "golang tutorial",
+          "type": "organic",
+          "se_domain": "youtube.com",
+          "location_code": 2840,
+          "language_code": "en",
+          "check_url": "https://www.youtube.com/results?search_query=golang+tutorial",
+          "datetime": "2026-04-24 12:05:00 +00:00",
+          "item_types": [
+            "youtube_video",
+            "youtube_channel"
+          ],
+          "items_count": 4,
+          "items": [
+            {
+              "type": "youtube_video",
+              "rank_group": 1,
+              "rank_absolute": 1,
+              "title": "Learn Go (Golang) in 60 Minutes",
+              "url": "https://www.youtube.com/watch?v=redacted001",
+              "video_id": "redacted001",
+              "channel_name": "Example Dev Channel",
+              "channel_id": "UCexamplechannel001",
+              "channel_url": "https://www.youtube.com/@exampledev",
+              "views": 1234567,
+              "publish_date": "2 years ago",
+              "duration_time": "1:02:14",
+              "description": "A complete introduction to the Go programming language. Covers syntax, packages, goroutines, and building a small web service."
+            },
+            {
+              "type": "youtube_video",
+              "rank_group": 2,
+              "rank_absolute": 2,
+              "title": "Go Programming Full Course",
+              "url": "https://www.youtube.com/watch?v=redacted002",
+              "video_id": "redacted002",
+              "channel_name": "Example Code Academy",
+              "channel_id": "UCexamplechannel002",
+              "channel_url": "https://www.youtube.com/@examplecode",
+              "views": 892001,
+              "publish_date": "1 year ago",
+              "duration_time": "3:45:22",
+              "description": "Full Go course for beginners and intermediate developers. Includes generics, interfaces, and idiomatic error handling."
+            },
+            {
+              "type": "youtube_channel",
+              "rank_group": 3,
+              "rank_absolute": 3,
+              "title": "Example Go Channel",
+              "url": "https://www.youtube.com/@examplego",
+              "channel_name": "Example Go Channel",
+              "channel_id": "UCexamplechannel003",
+              "subscribers": "210K",
+              "description": "Weekly videos on Go tooling, concurrency patterns, and real-world backend projects."
+            },
+            {
+              "type": "youtube_video",
+              "rank_group": 4,
+              "rank_absolute": 4,
+              "title": "Golang Microservices from Scratch",
+              "url": "https://www.youtube.com/watch?v=redacted004",
+              "video_id": "redacted004",
+              "channel_name": "Example Cloud Talks",
+              "channel_id": "UCexamplechannel004",
+              "channel_url": "https://www.youtube.com/@examplecloud",
+              "views": 145220,
+              "publish_date": "6 months ago",
+              "duration_time": "48:10",
+              "description": "Building production-grade microservices in Go with gRPC, OpenTelemetry, and Kubernetes."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

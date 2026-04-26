@@ -1,0 +1,68 @@
+# GoReleaser config for dfseo (FR-035 / FR-037).
+#
+# Produces RAW BINARIES (not tar.gz/zip archives) so the names on disk match
+# what the compiled-in self-update logic in cmd/dfseo/update.go expects:
+#
+#   dfseo_<bare-version>_<os>_<arch>(.exe)?
+#   dfseo_<bare-version>_checksums.txt
+#
+# Changing this naming will silently break self-update for every shipped
+# binary in the wild. Keep it stable.
+version: 2
+project_name: dfseo
+
+builds:
+  - id: dfseo
+    main: ./cmd/dfseo
+    binary: dfseo
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      # No published windows/arm64 — detectPlatform() in update.go rejects it.
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w -X github.com/klixpert/dfseo/internal/version.Version=v{{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: dfseo
+    # formats: [binary] => no archive wrapper; the file in the release IS the
+    # binary, with the templated name. .exe is auto-appended for windows.
+    formats: [binary]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "{{ .ProjectName }}_{{ .Version }}_checksums.txt"
+  algorithm: sha256
+
+snapshot:
+  # Used by `goreleaser release --snapshot` for local smoke builds.
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  # Release notes come from --generate-notes / repo CHANGELOG.md; goreleaser
+  # only emits a short auto-changelog into the GitHub release body.
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "^merge:"
+
+release:
+  github:
+    owner: klixpert
+    name: dfseo
+  draft: false
+  prerelease: auto

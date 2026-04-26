@@ -1,0 +1,103 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "1.87 sec.",
+  "cost": 0.02003,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "04040404-0000-0000-0000-000000000000",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.71 sec.",
+      "cost": 0.02003,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "backlinks",
+        "summary",
+        "live"
+      ],
+      "data": {
+        "api": "backlinks",
+        "function": "summary",
+        "target": "example.com",
+        "internal_list_limit": 10,
+        "backlinks_status_type": "live",
+        "include_subdomains": true,
+        "rank_scale": "one_hundred"
+      },
+      "result": [
+        {
+          "target": "example.com",
+          "first_seen": "2015-03-14 09:42:11 +00:00",
+          "lost_date": null,
+          "rank": 612,
+          "backlinks": 184392,
+          "backlinks_spam_score": 12,
+          "crawled_pages": 14211,
+          "info": {
+            "server": "nginx",
+            "cms": "wordpress",
+            "platform_type": [
+              "cms",
+              "blogs"
+            ],
+            "ip_address": "93.184.216.34",
+            "country": "US",
+            "is_ip": false,
+            "target_spam_score": 3
+          },
+          "internal_links_count": 92011,
+          "external_links_count": 2041,
+          "broken_backlinks": 842,
+          "broken_pages": 91,
+          "referring_domains": 4821,
+          "referring_main_domains": 4210,
+          "referring_ips": 3915,
+          "referring_subnets": 3120,
+          "referring_pages": 78114,
+          "referring_pages_nofollow": 5812,
+          "referring_domains_nofollow": 612,
+          "referring_main_domains_nofollow": 530,
+          "referring_links_tld": {
+            "com": 48120,
+            "org": 9210,
+            "net": 4120,
+            "io": 1421
+          },
+          "referring_links_types": {
+            "anchor": 65120,
+            "image": 8210,
+            "link": 4021,
+            "redirect": 763
+          },
+          "referring_links_attributes": {
+            "nofollow": 5812,
+            "sponsored": 112,
+            "ugc": 48
+          },
+          "referring_links_platform_types": {
+            "blogs": 31250,
+            "cms": 24110,
+            "news": 8120,
+            "ecommerce": 3010
+          },
+          "referring_links_semantic_locations": {
+            "article": 52011,
+            "footer": 9012,
+            "sidebar": 6120
+          },
+          "referring_links_countries": {
+            "US": 31250,
+            "GB": 9120,
+            "DE": 4310,
+            "CA": 2120
+          }
+        }
+      ]
+    }
+  ]
+}

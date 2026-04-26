@@ -1,0 +1,157 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.94 sec.",
+  "cost": 0.0115,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "04242024-0000-0000-0000-000000000003",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "0.88 sec.",
+      "cost": 0.0115,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "dataforseo_labs",
+        "google",
+        "keyword_suggestions",
+        "live"
+      ],
+      "data": {
+        "api": "dataforseo_labs",
+        "function": "keyword_suggestions",
+        "se_type": "google",
+        "keyword": "running shoes",
+        "location_code": 2840,
+        "language_code": "en",
+        "limit": 5
+      },
+      "result": [
+        {
+          "se_type": "google",
+          "seed_keyword": "running shoes",
+          "location_code": 2840,
+          "language_code": "en",
+          "total_count": 1372,
+          "items_count": 4,
+          "offset": 0,
+          "offset_token": "eyJvZmZzZXQiOjR9",
+          "items": [
+            {
+              "se_type": "google",
+              "keyword_data": {
+                "se_type": "google",
+                "keyword": "running shoes near me",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                  "competition": 0.66,
+                  "competition_level": "MEDIUM",
+                  "cpc": 0.98,
+                  "search_volume": 33100
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 53,
+                  "detected_language": "en"
+                },
+                "search_intent_info": {
+                  "main_intent": "local"
+                }
+              },
+              "depth": 1,
+              "related_keywords": [
+                "running shoe stores near me",
+                "best running shoes near me"
+              ]
+            },
+            {
+              "se_type": "google",
+              "keyword_data": {
+                "se_type": "google",
+                "keyword": "running shoes sale",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                  "competition": 0.94,
+                  "competition_level": "HIGH",
+                  "cpc": 1.61,
+                  "search_volume": 22200
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 67,
+                  "detected_language": "en"
+                },
+                "search_intent_info": {
+                  "main_intent": "transactional"
+                }
+              },
+              "depth": 1,
+              "related_keywords": [
+                "running shoes clearance",
+                "running shoes discount"
+              ]
+            },
+            {
+              "se_type": "google",
+              "keyword_data": {
+                "se_type": "google",
+                "keyword": "running shoes review",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                  "competition": 0.48,
+                  "competition_level": "MEDIUM",
+                  "cpc": 0.71,
+                  "search_volume": 14800
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 44,
+                  "detected_language": "en"
+                },
+                "search_intent_info": {
+                  "main_intent": "informational"
+                }
+              },
+              "depth": 1,
+              "related_keywords": null
+            },
+            {
+              "se_type": "google",
+              "keyword_data": {
+                "se_type": "google",
+                "keyword": "running shoes for men",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "last_updated_time": "2026-04-01 00:00:00 +00:00",
+                  "competition": 0.89,
+                  "competition_level": "HIGH",
+                  "cpc": 1.36,
+                  "search_volume": 60500
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 69,
+                  "detected_language": "en"
+                },
+                "search_intent_info": {
+                  "main_intent": "commercial"
+                }
+              },
+              "depth": 1,
+              "related_keywords": [
+                "running shoes for men cushioned"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

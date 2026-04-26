@@ -1,0 +1,64 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.92 sec.",
+  "cost": 0.018,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "08080808-0000-0000-0000-000000000000",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "0.84 sec.",
+      "cost": 0.018,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "backlinks",
+        "bulk_ranks",
+        "live"
+      ],
+      "data": {
+        "api": "backlinks",
+        "function": "bulk_ranks",
+        "targets": [
+          "example.com",
+          "example.org",
+          "https://www.apple.com/iphone/",
+          "forbes.com"
+        ],
+        "rank_scale": "one_hundred"
+      },
+      "result": [
+        {
+          "target": "example.com",
+          "items_count": 4,
+          "items": [
+            {
+              "target": "example.com",
+              "rank": 61,
+              "se_type": "backlinks"
+            },
+            {
+              "target": "example.org",
+              "rank": 48,
+              "se_type": "backlinks"
+            },
+            {
+              "target": "https://www.apple.com/iphone/",
+              "rank": 85,
+              "se_type": "backlinks"
+            },
+            {
+              "target": "forbes.com",
+              "rank": 72,
+              "se_type": "backlinks"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

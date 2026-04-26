@@ -1,0 +1,92 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "1.41 sec.",
+  "cost": 0.02011,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "07070707-0000-0000-0000-000000000000",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.28 sec.",
+      "cost": 0.02011,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "backlinks",
+        "anchors",
+        "live"
+      ],
+      "data": {
+        "api": "backlinks",
+        "function": "anchors",
+        "target": "example.com",
+        "limit": 100,
+        "offset": 0,
+        "backlinks_status_type": "live",
+        "include_subdomains": true,
+        "exclude_internal_backlinks": true
+      },
+      "result": [
+        {
+          "target": "example.com",
+          "total_count": 9420,
+          "items_count": 4,
+          "items": [
+            {
+              "type": "anchor",
+              "anchor": "example.com",
+              "rank": 658,
+              "backlinks": 42011,
+              "referring_domains": 2104,
+              "first_seen": "2015-03-14 09:42:11 +00:00",
+              "lost_date": null,
+              "dofollow": 38011,
+              "nofollow": 4000,
+              "backlinks_spam_score": 8
+            },
+            {
+              "type": "anchor",
+              "anchor": "click here",
+              "rank": 512,
+              "backlinks": 9120,
+              "referring_domains": 512,
+              "first_seen": "2017-07-01 14:02:10 +00:00",
+              "lost_date": null,
+              "dofollow": 6200,
+              "nofollow": 2920,
+              "backlinks_spam_score": 14
+            },
+            {
+              "type": "anchor",
+              "anchor": "deployment docs",
+              "rank": 441,
+              "backlinks": 612,
+              "referring_domains": 88,
+              "first_seen": "2022-10-01 07:11:12 +00:00",
+              "lost_date": null,
+              "dofollow": 580,
+              "nofollow": 32,
+              "backlinks_spam_score": 2
+            },
+            {
+              "type": "anchor",
+              "anchor": "",
+              "rank": 380,
+              "backlinks": 8212,
+              "referring_domains": 420,
+              "first_seen": "2018-02-14 08:00:00 +00:00",
+              "lost_date": null,
+              "dofollow": 7120,
+              "nofollow": 1092,
+              "backlinks_spam_score": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

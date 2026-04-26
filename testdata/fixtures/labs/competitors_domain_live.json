@@ -1,0 +1,203 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "1.44 sec.",
+  "cost": 0.0175,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "04242024-0000-0000-0000-000000000005",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.38 sec.",
+      "cost": 0.0175,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "dataforseo_labs",
+        "google",
+        "competitors_domain",
+        "live"
+      ],
+      "data": {
+        "api": "dataforseo_labs",
+        "function": "competitors_domain",
+        "se_type": "google",
+        "target": "example.com",
+        "location_code": 2840,
+        "language_code": "en",
+        "limit": 4
+      },
+      "result": [
+        {
+          "se_type": "google",
+          "target": "example.com",
+          "location_code": 2840,
+          "language_code": "en",
+          "total_count": 2143,
+          "items_count": 4,
+          "offset": 0,
+          "items": [
+            {
+              "se_type": "google",
+              "domain": "competitor-a.example",
+              "avg_position": 18.4,
+              "sum_position": 41210,
+              "intersections": 2241,
+              "full_domain_metrics": {
+                "organic": {
+                  "pos_1": 8,
+                  "pos_2_3": 54,
+                  "pos_4_10": 319,
+                  "pos_11_20": 477,
+                  "pos_21_30": 611,
+                  "etv": 284120,
+                  "count": 12488
+                },
+                "paid": {
+                  "pos_1": 0,
+                  "pos_2_3": 3,
+                  "pos_4_10": 18,
+                  "etv": 1420,
+                  "count": 64
+                }
+              },
+              "metrics": {
+                "organic": {
+                  "pos_1": 2,
+                  "pos_2_3": 11,
+                  "pos_4_10": 48,
+                  "pos_11_20": 98,
+                  "etv": 34120,
+                  "count": 2241
+                }
+              },
+              "competitor_metrics": {
+                "organic": {
+                  "pos_1": 1,
+                  "pos_2_3": 6,
+                  "pos_4_10": 22,
+                  "etv": 18240,
+                  "count": 871
+                }
+              }
+            },
+            {
+              "se_type": "google",
+              "domain": "competitor-b.example",
+              "avg_position": 22.1,
+              "sum_position": 38740,
+              "intersections": 1753,
+              "full_domain_metrics": {
+                "organic": {
+                  "pos_1": 5,
+                  "pos_2_3": 41,
+                  "pos_4_10": 267,
+                  "pos_11_20": 398,
+                  "pos_21_30": 501,
+                  "etv": 198750,
+                  "count": 9874
+                }
+              },
+              "metrics": {
+                "organic": {
+                  "pos_1": 1,
+                  "pos_2_3": 7,
+                  "pos_4_10": 32,
+                  "pos_11_20": 79,
+                  "etv": 21840,
+                  "count": 1753
+                }
+              },
+              "competitor_metrics": {
+                "organic": {
+                  "pos_1": 0,
+                  "pos_2_3": 4,
+                  "pos_4_10": 17,
+                  "etv": 9220,
+                  "count": 612
+                }
+              }
+            },
+            {
+              "se_type": "google",
+              "domain": "competitor-c.example",
+              "avg_position": 19.8,
+              "sum_position": 29470,
+              "intersections": 1489,
+              "full_domain_metrics": {
+                "organic": {
+                  "pos_1": 4,
+                  "pos_2_3": 29,
+                  "pos_4_10": 194,
+                  "pos_11_20": 302,
+                  "pos_21_30": 378,
+                  "etv": 141200,
+                  "count": 7412
+                }
+              },
+              "metrics": {
+                "organic": {
+                  "pos_1": 1,
+                  "pos_2_3": 6,
+                  "pos_4_10": 28,
+                  "pos_11_20": 64,
+                  "etv": 16730,
+                  "count": 1489
+                }
+              },
+              "competitor_metrics": {
+                "organic": {
+                  "pos_1": 0,
+                  "pos_2_3": 3,
+                  "pos_4_10": 13,
+                  "etv": 7140,
+                  "count": 498
+                }
+              }
+            },
+            {
+              "se_type": "google",
+              "domain": "competitor-d.example",
+              "avg_position": 24.7,
+              "sum_position": 30820,
+              "intersections": 1248,
+              "full_domain_metrics": {
+                "organic": {
+                  "pos_1": 2,
+                  "pos_2_3": 18,
+                  "pos_4_10": 141,
+                  "pos_11_20": 231,
+                  "pos_21_30": 297,
+                  "etv": 92110,
+                  "count": 5864
+                }
+              },
+              "metrics": {
+                "organic": {
+                  "pos_1": 0,
+                  "pos_2_3": 4,
+                  "pos_4_10": 19,
+                  "pos_11_20": 48,
+                  "etv": 10420,
+                  "count": 1248
+                }
+              },
+              "competitor_metrics": {
+                "organic": {
+                  "pos_1": 0,
+                  "pos_2_3": 2,
+                  "pos_4_10": 9,
+                  "etv": 4410,
+                  "count": 402
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

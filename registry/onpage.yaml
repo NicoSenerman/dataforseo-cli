@@ -1,0 +1,2435 @@
+entries:
+  - category: onpage
+    subcommand:
+      - available-filters
+    path: on_page/available_filters
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: OnPage API supports plenty of customizable crawling parameters that allow you to adapt the extraction of website data...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"invalid_resources\": null,\n            \"keyword_density\": null,\n            \"links\": null,\n            \"non_indexable\": null,\n            \"pages\": null,\n            \"pages_by_resource\": null,\n            \"redirect_chains\": null,\n            \"resources\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - content-parsing
+      - live
+    path: on_page/content_parsing/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint allows parsing the content on any page you specify and will return the structured content of the target...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: accept-language
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: language header for accessing the website optional field all locale formats are supported (xx, xx-XX, xxx-XX, etc.) N...
+        body_key: accept_language
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-preset
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset for browser screen parameters optional field if you use this field, you don’t need to indicate browser_scree...
+        body_key: browser_preset
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-height
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen height optional field you can set a custom browser screen height to perform audit for a particular dev...
+        body_key: browser_screen_height
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-scale-factor
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen scale factor optional field you can set a custom browser screen resolution ratio to perform audit for ...
+        body_key: browser_screen_scale_factor
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-width
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen width optional field you can set a custom browser screen width to perform audit for a particular devic...
+        body_key: browser_screen_width
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: custom-user-agent
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "custom user agent optional field custom user agent for crawling a website example: Mozilla/5.0 (Macintosh; Intel Mac ..."
+        body_key: custom_user_agent
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: disable-cookie-popup
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: disable the cookie popup optional field set to true if you want to disable the popup requesting cookie consent from t...
+        body_key: disable_cookie_popup
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-browser-rendering
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: emulate browser rendering to measure Core Web Vitals optional field by using this parameter you will be able to emula...
+        body_key: enable_browser_rendering
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-javascript
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: load javascript on a page optional field set to true if you want to load the scripts available on a page default valu...
+        body_key: enable_javascript
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-xhr
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: enable XMLHttpRequest on a page optional field set to true if you want our crawler to request data from a web server ...
+        body_key: enable_xhr
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: ip-pool-for-scan
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: proxy pool optional field you can choose a location of the proxy pool that will be used to obtain the requested data;...
+        body_key: ip_pool_for_scan
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: markdown-view
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: return page content as markdown optional field if set to true, the markdown-formatted content of the page will be ret...
+        body_key: markdown_view
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: store-raw-html
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: store HTML of a crawled page optional field set to true if you want to get the HTML of the page using the OnPage Raw ...
+        body_key: store_raw_html
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: switch-pool
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: switch proxy pool optional field if true, additional proxy pools will be used to obtain the requested data; the param...
+        body_key: switch_pool
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "URL of the content to parse required field URL of the page to parse example: https://www.fujielectric.com/"
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - type
+      - status_code
+      - fetch_time
+      - page_content
+      - page_as_markdown
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - content-parsing
+    path: on_page/content_parsing
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint allows parsing the content on any page you specify and will return the structured content of the target...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint note: the enable_content_..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: markdown-view
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: return page content as markdown optional field if set to true, the markdown-formatted content of the page will be ret...
+        body_key: markdown_view
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "URL of the content to parse required field URL of the page to parse example: https://dataforseo.com/blog/a-versatile-..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - duplicate-content
+    path: on_page/duplicate_content
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint returns a list of pages that have content similar to the page specified in the request. The response al...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned pages optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: similarity
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: content similarity score by default, the content is considered duplicate if the value is greater than or equals 6 you...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: page URL required field specify the initial page you want to receive duplicate content for
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned pages optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - duplicate-tags
+    path: on_page/duplicate_tags
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint returns a list of pages that contain duplicate title or description tags. The response also contains da...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: accumulator
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: tag value optional field specify a title or description here if you want to receive a list of duplicate pages that co...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned pages optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: type of element
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned pages optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"pages_count\": null,\n            \"total_pages_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - errors
+    path: on_page/errors
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: By calling this endpoint you will receive information about the OnPage API tasks that returned an error within the pa...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: start time for filtering results optional field allows filtering results by the datetime parameter within the range o...
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: finish time for filtering results optional field allows filtering results by the datetime parameter within the range ...
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filtered-function
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: return tasks with a certain function use this field to obtain a list of tasks that returned an error filtered by a ce...
+        body_key: filtered_function
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned tasks optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned tasks that responded with an error optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"datetime\": null,\n            \"error_code\": null,\n            \"error_message\": null,\n            \"function\": null,\n            \"http_code\": null,\n            \"http_method\": null,\n            \"http_response\": null,\n            \"http_time\": null,\n            \"http_url\": null,\n            \"id\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - force-stop
+    path: on_page/force_stop
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint is designed to force stop the crawl process of websites you specified in a task. The execution of all t...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - id-list
+    path: on_page/id_list
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint is designed to provide you with a list of IDs and metadata for all On-Page tasks created within the spe...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "start time for filtering results required field if include_metadata is set to true, maximum value: a month from curre..."
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "finish time for filtering results required field maximum value: current datetime; must be specified in the UTC format..."
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-metadata
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: "include task metadata in the respond optional field default value: false"
+        body_key: include_metadata
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned task IDs optional field default value: 0 if you specify the 10 value, the fir..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "sorting by task execution time optional field possible values: \"asc\", \"desc\" default value: \"asc\""
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned task IDs optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"cost\": null,\n            \"datetime_done\": null,\n            \"datetime_posted\": null,\n            \"id\": null,\n            \"metadata\": null,\n            \"status\": null,\n            \"url\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - instant-pages
+    path: on_page/instant_pages
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Using this function you will get page-specific data with detailed information on how well a particular page is optimi...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: accept-language
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: language header for accessing the website optional field all locale formats are supported (xx, xx-XX, xxx-XX, etc.) N...
+        body_key: accept_language
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-preset
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset for browser screen parameters optional field if you use this field, you don’t need to indicate browser_scree...
+        body_key: browser_preset
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-height
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen height optional field you can set a custom browser screen height to perform audit for a particular dev...
+        body_key: browser_screen_height
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-scale-factor
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen scale factor optional field you can set a custom browser screen resolution ratio to perform audit for ...
+        body_key: browser_screen_scale_factor
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-width
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen width optional field you can set a custom browser screen width to perform audit for a particular devic...
+        body_key: browser_screen_width
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: check-spell
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: "check spelling optional field set to true to check spelling on a website using Hunspell library default value: false"
+        body_key: check_spell
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: checks-threshold
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: custom threshold values for checks optional field you can specify custom threshold values for the parameters included...
+        body_key: checks_threshold
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: custom-js
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: custom javascript optional fieldNote that the execution time for the script you enter here should be 700 ms maximum; ...
+        body_key: custom_js
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: custom-user-agent
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "custom user agent optional field custom user agent for crawling a website example: Mozilla/5.0 (Macintosh; Intel Mac ..."
+        body_key: custom_user_agent
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: disable-cookie-popup
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: disable the cookie popup optional field set to true if you want to disable the popup requesting cookie consent from t...
+        body_key: disable_cookie_popup
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-browser-rendering
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: emulate browser rendering to measure Core Web Vitals optional field by using this parameter you will be able to emula...
+        body_key: enable_browser_rendering
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-javascript
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: load javascript on a page optional field set to true if you want to load the scripts available on a page default valu...
+        body_key: enable_javascript
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-xhr
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: enable XMLHttpRequest on a page optional field set to true if you want our crawler to request data from a web server ...
+        body_key: enable_xhr
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: ip-pool-for-scan
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: proxy pool optional field you can choose a location of the proxy pool that will be used to obtain the requested data;...
+        body_key: ip_pool_for_scan
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: load-resources
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: load resources optional field set to true if you want to load image, stylesheets, scripts, and broken resources defau...
+        body_key: load_resources
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: return-despite-timeout
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: return data on pages despite the timeout error optional field if true, the data will be provided on pages that failed...
+        body_key: return_despite_timeout
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: store-raw-html
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: store HTML of a crawled page optional field set to true if you want get the HTML of the page using the OnPage Raw HTM...
+        body_key: store_raw_html
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: switch-pool
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: switch proxy pool optional field if true, additional proxy pools will be used to obtain the requested data; the param...
+        body_key: switch_pool
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "target page url required field absolute URL of the target page; Note #1: results will be returned for the specified U..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: validate-micromarkup
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: enable microdata validation optional field if set to true, you can use the OnPage API Microdata endpoint with the id ...
+        body_key: validate_micromarkup
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - url
+      - status_code
+      - resource_type
+      - size
+      - fetch_time
+      - checks
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_gateway_address\": null,\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - keyword-density
+    path: on_page/keyword_density
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with keyword density and keyword frequency data for terms appearing on the specified w...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword-length
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "number of words for a keyword required field possible values: 1, 2, 3, 4, 5"
+        body_key: keyword_length
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: page URL optional field if you do not specify a page here, the results will be provided for the whole website if you ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned keywords optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"total_items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - lighthouse
+      - audits
+    path: on_page/lighthouse/audits
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The OnPage Lighthouse API is based on Google’s open-source Lighthouse project and provides data on the quality of w...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"audits\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - lighthouse
+      - languages
+    path: on_page/lighthouse/languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: You will receive the list of languages by calling this API. As a response of the API server, you will receive JSON-en...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"language_code\": null,\n            \"language_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - lighthouse
+      - live
+      - json
+    path: on_page/lighthouse/live/json
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: The OnPage Lighthouse API is based on Google’s open-source Lighthouse project for measuring the quality of web page...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: audits
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: Lighthouse audits optional field audits are individual tests Lighthouse runs for each specific feature/optimization/m...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: categories
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: categories of Lighthouse audits optional field each category is a collection of audits and audit groups that applies ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: for-mobile
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: applies mobile emulation optional field if set to true, Lighthouse will use mobile device and screen emulation to tes...
+        body_key: for_mobile
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: lighthouse language code optional field you can receive the list of available languages of the search engine with the...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: lighthouse language name optional field you can receive the list of available languages of the search engine with the...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target URL required field target page should be specified with its absolute URL (including http:// or https://) examp...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: version
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: lighthouse version optional field you can obtain the results specific to a certain Lighthouse version by specifying i...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - lighthouse
+      - task
+    path: on_page/lighthouse/task_post
+    task_get_path: on_page/lighthouse/task_get/json
+    method: POST
+    mode: task
+    description: The OnPage Lighthouse API is based on Google’s open-source Lighthouse project for measuring the quality of web page...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: audits
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: Lighthouse auditsoptional fieldaudits are individual tests Lighthouse runs for each specific feature/optimization/met...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: categories
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: categories of Lighthouse auditsoptional fieldeach category is a collection of audits and audit groups that applies we...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: for-mobile
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: applies mobile emulationoptional fieldif set to true, Lighthouse will use mobile device and screen emulation to test ...
+        body_key: for_mobile
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: lighthouse language codeoptional fieldyou can receive the list of available languages of the search engine with their...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: lighthouse language nameoptional fieldyou can receive the list of available languages of the search engine with their...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed taskoptional fieldwhen a task is completed we will notify you by GET request sent to ...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifieroptional fieldthe character limit is 255you can use this parameter to identify the task a...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target URLrequired fieldtarget page should be specified with its absolute URL (including http:// or https://)example:...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: version
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: lighthouse versionoptional fieldyou can obtain the results specific to a certain Lighthouse version by specifying its...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - lighthouse
+      - tasks-ready
+    path: on_page/lighthouse/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with the list of completed tasks, which haven’t been coll...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"endpoint_json\": null,\n            \"id\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - lighthouse
+      - versions
+    path: on_page/lighthouse/versions
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: OnPage Lighthouse API is based on Google’s open-source Lighthouse project and provides data on the quality of web p...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"availible_versions\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - links
+    path: on_page/links
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with a list of internal and external links detected on a target website. The following...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned links optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: relative page URL optional field if you use this field, the API response will contain only links from the specified p...
+        body_key: page_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: relative page URL optional field if you use this field, the API response will contain only internal links pointing to...
+        body_key: page_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-after-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: token for subsequent requests optional field provided in the identical filed of the response to each request; use thi...
+        body_key: search_after_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned links optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"current_offset\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"search_after_token\": null,\n            \"total_items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - microdata
+    path: on_page/microdata
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint is designed to validate structured JSON-LD data and Microdata. Using this function you will obtain micr...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: \"07131248-1535-0..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "resource URL required field you can get this URL in the response of the Pages endpoint example: https://dataforseo.co..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"test_summary\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - non-indexable
+    path: on_page/non_indexable
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint returns a list of pages that are blocked from being indexed by Google and other search engines through ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned pages optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned pages optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"total_items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - page-screenshot
+    path: on_page/page_screenshot
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Using this endpoint, you can capture a full high-quality screenshot of any webpage. In this way, you can review the t...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: accept-language
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: language header for accessing the website optional field all locale formats are supported (xx, xx-XX, xxx-XX, etc.) n...
+        body_key: accept_language
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-preset
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset for browser screen parameters optional field if you use this field, you don’t need to indicate browser_scree...
+        body_key: browser_preset
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-height
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen height optional field you can set a custom browser screen height to perform audit for a particular dev...
+        body_key: browser_screen_height
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-scale-factor
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen scale factor optional field you can set a custom browser screen resolution ratio to perform audit for ...
+        body_key: browser_screen_scale_factor
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-width
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen width optional field you can set a custom browser screen width to perform audit for a particular devic...
+        body_key: browser_screen_width
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: custom-user-agent
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "custom user agent optional field custom user agent for crawling a website example: Mozilla/5.0 (Macintosh; Intel Mac ..."
+        body_key: custom_user_agent
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: disable-cookie-popup
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: disable the cookie popup optional field set to true if you want to disable the popup requesting cookie consent from t...
+        body_key: disable_cookie_popup
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: full-page-screenshot
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: take a screenshot of the full page optional field set to false if you want to capture only the part of the page displ...
+        body_key: full_page_screenshot
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: ip-pool-for-scan
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: proxy pool optional field you can choose a location of the proxy pool that will be used to obtain the requested data;...
+        body_key: ip_pool_for_scan
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: switch-pool
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: switch proxy pool optional field if true, additional proxy pools will be used to obtain the requested data; the param...
+        body_key: switch_pool
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "page url required field absolute URL of the page to snap note: if the URL you indicate here returns a 404 status code..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"error_message\": null,\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - pages-by-resource
+    path: on_page/pages_by_resource
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will return the list of pages where a specific resource is located. Using this function you will also g...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned pages optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "resource URL required field you can get this URL in the response of the Resources endpoint example: https://ajax.goog..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned pages optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"total_items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - pages
+    path: on_page/pages
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint returns a list of crawled pages with on-page check-ups and other metrics related to the page performanc...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned pages optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-after-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: token for subsequent requests optional field provided in the identical filed of the response to each request; use thi...
+        body_key: search_after_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned pages optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"current_offset\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"search_after_token\": null,\n            \"total_items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - raw-html
+    path: on_page/raw_html
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint returns the HTML of a page you indicate in the request. for more info please visit 'https://docs.datafo...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "page url required field the absolute URL of a page to request HTML Note: this field is optional if the task was set u..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - redirect-chains
+    path: on_page/redirect_chains
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Redirect chains occur when there are at least two redirects between the initial URL and the destination URL. For exam...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can use only one filtering parameter with this endpoint the ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned redirect chains optional field default value: 0 if you specify the 10 value, ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: page URL optional field absolute URL of the target page if you use this field, the API response will return only redi...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned redirect chains optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"total_items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - resources
+    path: on_page/resources
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with a list of resources, including images, scripts, stylesheets, and broken elements....
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned resources optional field default value: 0 if you specify the 10 value, the fi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: relevant-pages-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: filter the resources by relevant pages optional field you can use this field to obtain resources from pages matching ...
+        body_key: relevant_pages_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-after-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: token for subsequent requests optional field provided in the identical filed of the response to each request; use thi...
+        body_key: search_after_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: page URL optional field specify this field if you want to get the resources for a specific page note that to obtain r...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned resources optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"current_offset\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"search_after_token\": null,\n            \"total_items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - task
+    path: on_page/task_post
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: OnPage API checks websites for 60+ customizable on-page parameters defines and displays all found flaws and opportuni...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: accept-language
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: language header for accessing the website optional field all locale formats are supported (xx, xx-XX, xxx-XX, etc.) N...
+        body_key: accept_language
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: allow-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: include pages on subdomains optional field set to true if you want to crawl all subdomains of a target website defaul...
+        body_key: allow_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: allowed-subdomains
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "subdomains to crawl optional field specify subdomains that you want to crawl example: [\"blog.site.com\", \"my.site.com\"..."
+        body_key: allowed_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-preset
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: preset for browser screen parameters optional field if you use this field, you don’t need to indicate browser_scree...
+        body_key: browser_preset
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-height
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen height optional field you can set a custom browser screen height to perform an audit for a particular ...
+        body_key: browser_screen_height
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-scale-factor
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen scale factor optional field you can set a custom browser screen resolution ratio to perform audit for ...
+        body_key: browser_screen_scale_factor
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: browser-screen-width
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: browser screen width optional field you can set a custom browser screen width to perform audit for a particular devic...
+        body_key: browser_screen_width
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: calculate-keyword-density
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: calculate keyword density for the target domain optional field set to true if you want to calculate keyword density f...
+        body_key: calculate_keyword_density
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: check-spell
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: "check spelling optional field set to true to check spelling on a website using Hunspell library default value: false"
+        body_key: check_spell
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: check-spell-exceptions
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: words excluded from spell check optional field specify the words that you want to exclude from spell check maximum wo...
+        body_key: check_spell_exceptions
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: check-spell-language
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "language of the spell check optional field supported languages: ‘hy’, ‘eu’, ‘bg’, ‘ca’, ‘hr’, ‘..."
+        body_key: check_spell_language
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: checks-threshold
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: custom threshold values for checks optional field you can specify custom threshold values for the parameters included...
+        body_key: checks_threshold
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: crawl-delay
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "delay between hits, ms optional field the custom delay between crawler hits to the server default value: 2000"
+        body_key: crawl_delay
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: crawl-sitemap-only
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: crawl only pages indicated in the sitemap optional field set to true if you want to crawl only the pages indicated in...
+        body_key: crawl_sitemap_only
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: custom-js
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: custom javascript optional field Note that the execution time for the script you enter here should be 700 ms maximum,...
+        body_key: custom_js
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: custom-robots-txt
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "custom robots.txt settings optional field example: Disallow: /directory1/"
+        body_key: custom_robots_txt
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: custom-sitemap
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "custom sitemap url optional field the URL of the page where the alternative sitemap is located Note: if you want to u..."
+        body_key: custom_sitemap
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: custom-user-agent
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "custom user agent optional field custom user agent for crawling a website example: Mozilla/5.0 (Macintosh; Intel Mac ..."
+        body_key: custom_user_agent
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: disable-cookie-popup
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: disable the cookie popup optional field set to true if you want to disable the popup requesting cookie consent from t...
+        body_key: disable_cookie_popup
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: disable-page-checks
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: prevent certain page checks from running optional field specify certain checks to prevent them from running and impac...
+        body_key: disable_page_checks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: disable-sitewide-checks
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: prevent certain sitewide checks from running optional field specify the following checks to prevent them from running...
+        body_key: disable_sitewide_checks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: disallowed-subdomains
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "subdomains not to crawl optional field specify subdomains that you don’t want to crawl example: [\"status.site.com\",..."
+        body_key: disallowed_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-browser-rendering
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: emulate browser rendering to measure Core Web Vitals optional field by using this parameter you will be able to emula...
+        body_key: enable_browser_rendering
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-content-parsing
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: "parse content on crawled pages optional field set to true to use the OnPage Content Parsing endpoint default value: f..."
+        body_key: enable_content_parsing
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-javascript
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: load javascript on a page optional field set to true if you want to load the scripts available on a page default valu...
+        body_key: enable_javascript
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-www-redirect-check
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: check if the domain implemented the www redirection optional field set to true if you want to check if the requested ...
+        body_key: enable_www_redirect_check
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: enable-xhr
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: enable XMLHttpRequest on a page optional field set to true if you want our crawler to request data from a web server ...
+        body_key: enable_xhr
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: force-sitewide-checks
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: enable sitewide checks when crawling a single page optional field set to true to get data on sitewide checks when cra...
+        body_key: force_sitewide_checks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: load-resources
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: load resources optional field set to true if you want to load image, stylesheets, scripts, and broken resources defau...
+        body_key: load_resources
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: max-crawl-depth
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: crawl depth optional field the linking depth of the pages to crawl; for example, starting page of the crawl is level ...
+        body_key: max_crawl_depth
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: max-crawl-pages
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "crawled pages limit required field the number of pages to crawl on the specified domain Note: if you set max_crawl_pa..."
+        body_key: max_crawl_pages
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: priority-urls
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: urls to be crawled bypassing the queue optional field URLs specified in this array will be crawled in the first insta...
+        body_key: priority_urls
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: respect-sitemap
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: respect sitemap when crawling optional field set to true if you want to follow the order of pages indicated in the pr...
+        body_key: respect_sitemap
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: return-despite-timeout
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: return data on pages despite the timeout error optional field if true, the data will be provided on pages that failed...
+        body_key: return_despite_timeout
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: robots-txt-merge-mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "merge with or override robots.txt settings optional field possible values: merge, override; set to override if you wa..."
+        body_key: robots_txt_merge_mode
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: start-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "the first url to crawl optional field Note: you should specify an absolute URL if you want to crawl a single page, sp..."
+        body_key: start_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: store-raw-html
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: store HTML of crawled pages optional field set to true if you want to get the HTML of the page using the OnPage Raw H...
+        body_key: store_raw_html
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: support-cookies
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: support cookies on crawled pages optional field set to true to support cookies when crawling the pages default value:...
+        body_key: support_cookies
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: switch-pool
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: switch proxy pool optional field if true, additional proxy pools will be used to obtain the requested data; the param...
+        body_key: switch_pool
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target domain required field domain name should be specified without https:// and www. if you specify the page URL, t...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: validate-micromarkup
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: enable microdata validation optional field set to true if you want to use the OnPage API Microdata endpoint default v...
+        body_key: validate_micromarkup
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - tasks-ready
+    path: on_page/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks, which results haven’t bee...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"id\": null,\n            \"tag\": null,\n            \"target\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - waterfall
+    path: on_page/waterfall
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint is designed to provide you with the page speed insights. Using this function you can get detailed infor...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "ID of the task required field you can get this ID in the response of the Task POST endpoint example: “07131248-1535..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: page URL required field specify the pages you want to receive timing for
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: onpage
+    subcommand:
+      - summary
+    path: on_page/summary/{id}
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: Using this function, you can get the overall information on a website as well as drill down into exact on-page issues...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params:
+      - name: id
+        required: true
+        help: "task identifier required field you can get this ID in the response of the Task POST endpoint example: “07131248-153..."
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"crawl_gateway_address\": null,\n            \"crawl_progress\": null,\n            \"crawl_status\": null,\n            \"crawl_stop_reason\": null,\n            \"domain_info\": null,\n            \"page_metrics\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s

@@ -1,0 +1,116 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "2.13 sec.",
+  "cost": 0.04012,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "05050505-0000-0000-0000-000000000000",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.98 sec.",
+      "cost": 0.04012,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "backlinks",
+        "backlinks",
+        "live"
+      ],
+      "data": {
+        "api": "backlinks",
+        "function": "backlinks",
+        "target": "example.com",
+        "mode": "as_is",
+        "limit": 100,
+        "offset": 0,
+        "backlinks_status_type": "live",
+        "include_subdomains": true,
+        "include_indirect_links": true
+      },
+      "result": [
+        {
+          "target": "example.com",
+          "mode": "as_is",
+          "custom_mode": null,
+          "total_count": 184392,
+          "items_count": 4,
+          "search_after_token": "eyJzdGFydCI6MTAwfQ==",
+          "items": [
+            {
+              "type": "backlink",
+              "rank": 612,
+              "url_from": "https://news.example-site.test/2024/10/roundup",
+              "url_to": "https://example.com/",
+              "domain_from": "news.example-site.test",
+              "tld_from": "test",
+              "anchor": "example.com",
+              "is_new": false,
+              "is_lost": false,
+              "first_seen": "2021-06-02 11:04:42 +00:00",
+              "last_seen": "2026-04-14 03:12:08 +00:00",
+              "is_broken": false,
+              "dofollow": true,
+              "original": true,
+              "page_from_title": "Weekly roundup — October 2024"
+            },
+            {
+              "type": "backlink",
+              "rank": 538,
+              "url_from": "https://blog.example-dev.test/guides/deploy",
+              "url_to": "https://example.com/docs/deploy",
+              "domain_from": "blog.example-dev.test",
+              "tld_from": "test",
+              "anchor": "deployment docs",
+              "is_new": true,
+              "is_lost": false,
+              "first_seen": "2026-03-09 18:20:11 +00:00",
+              "last_seen": "2026-04-20 07:04:41 +00:00",
+              "is_broken": false,
+              "dofollow": true,
+              "original": true,
+              "page_from_title": "How we deploy on Fridays"
+            },
+            {
+              "type": "backlink",
+              "rank": 402,
+              "url_from": "https://forum.example-community.test/t/onboarding/4211",
+              "url_to": "https://example.com/signup",
+              "domain_from": "forum.example-community.test",
+              "tld_from": "test",
+              "anchor": "sign up here",
+              "is_new": false,
+              "is_lost": false,
+              "first_seen": "2023-11-14 22:11:02 +00:00",
+              "last_seen": "2026-04-18 13:41:08 +00:00",
+              "is_broken": false,
+              "dofollow": false,
+              "original": true,
+              "page_from_title": "Onboarding checklist"
+            },
+            {
+              "type": "backlink",
+              "rank": 291,
+              "url_from": "https://legacy.example-review.test/archive/2018",
+              "url_to": "https://example.com/legacy-page",
+              "domain_from": "legacy.example-review.test",
+              "tld_from": "test",
+              "anchor": "archived review",
+              "is_new": false,
+              "is_lost": true,
+              "first_seen": "2018-02-01 08:00:00 +00:00",
+              "last_seen": "2025-12-01 10:00:00 +00:00",
+              "is_broken": true,
+              "dofollow": true,
+              "original": true,
+              "page_from_title": "Archive — 2018 reviews"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1793 @@
+entries:
+  - category: app-data
+    subcommand:
+      - apple
+      - app-info
+      - task
+    path: app_data/apple/app_info/task_post
+    task_get_path: app_data/apple/app_info/task_get/advanced
+    method: POST
+    mode: task
+    description: This endpoint will provide you with information about the App Store application specified in the app_id field of the ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: app-id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: id of the app required field ID of the mobile application on App Store; you can find the ID in the URL of every app l...
+        body_key: app_id
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name if you use this field, you don’t ne...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code if you use this field, you do...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-data
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: postback_url datatype required field if you specify postback_url corresponds to the datatype that will be sent to you...
+        body_key: postback_data
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: priority
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "task priority optional field can take the following values: 1 – normal execution priority (set by default) 2 – hi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - app-info
+      - tasks-ready
+    path: app_data/apple/app_info/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks that haven’t been collecte...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint_advanced\": null,\n            \"endpoint_html\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - app-list
+      - task
+    path: app_data/apple/app_list/task_post
+    task_get_path: app_data/apple/app_list/task_get/advanced
+    method: POST
+    mode: task
+    description: This endpoint will provide you with a list of mobile applications published in the top app charts on the App Store pl...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: app-category
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "application category on the App Store optional field you can filter the results by app category; example: lifestyle; ..."
+        body_key: app_category
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: app-collection
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: app collection required field app collection on App Store from which apps will be collected; you can specify the foll...
+        body_key: app_collection
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: depth
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: parsing depth optional field number of apps to be returned from the App Store SERP; we strongly recommend setting the...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name if you use this field, you don’t ne...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code if you use this field, you do...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-data
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: postback_url datatype required field if you specify postback_url corresponds to the datatype that will be sent to you...
+        body_key: postback_data
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: priority
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "task priority optional field can take the following values: 1 – normal execution priority (set by default) 2 – hi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - app-list
+      - tasks-ready
+    path: app_data/apple/app_list/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks that haven’t been collecte...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint_advanced\": null,\n            \"endpoint_html\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - app-listings
+      - categories
+    path: app_data/apple/app_listings/categories
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint will provide you with a full list of app categories available on Apple App Store. for more info please ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"category\": null,\n            \"count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - app-listings
+      - search
+      - live
+    path: app_data/apple/app_listings/search/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: "This endpoint will provide you with a list of apps published on App Store along with additional information: its ID, ..."
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: categories
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: app categories optional field the categories you specify are used to search for app listings; you can get the full li...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: description
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: keyword in the app’s description optional field keywords that occur in the description of the app; can contain up t...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned apps optional field default value: 0 if you specify the 10 value, the first t..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: token for subsequent requests optional field provided in the identical filed of the response to each request; use thi...
+        body_key: offset_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: title
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: keyword in the app’s title optional field keywords that occur in the title of the app; can contain up to 200 charac...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned apps optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"count\": null,\n            \"items\": null,\n            \"offset\": null,\n            \"offset_token\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - app-reviews
+      - task
+    path: app_data/apple/app_reviews/task_post
+    task_get_path: app_data/apple/app_reviews/task_get/advanced
+    method: POST
+    mode: task
+    description: This endpoint will provide you with reviews published on the App Store platform for the app specified in the app_id f...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: app-id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: id of the app required field ID of the mobile application on App Store; you can find the ID in the URL of every app l...
+        body_key: app_id
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: depth
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: parsing depth optional field number of reviews to be returned in the API response; we strongly recommend setting the ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name if you use this field, you don’t ne...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code if you use this field, you do...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-data
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: postback_url datatype required field if you specify postback_url corresponds to the datatype that will be sent to you...
+        body_key: postback_data
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: priority
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "task priority optional field can take the following values: 1 – normal execution priority (set by default) 2 – hi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "results sorting parameters optional field you can use this field to sort the results; possible types of sorting: most..."
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - app-reviews
+      - tasks-ready
+    path: app_data/apple/app_reviews/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks that haven’t been collecte...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint_advanced\": null,\n            \"endpoint_html\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - app-searches
+      - task
+    path: app_data/apple/app_searches/task_post
+    task_get_path: app_data/apple/app_searches/task_get/advanced
+    method: POST
+    mode: task
+    description: This endpoint will provide you with a list of apps ranking on the App Store for the specified keyword. The returned r...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: depth
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: parsing depth optional field number of results to be returned from the App Store SERP; we strongly recommend setting ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: keyword required field you can specify up to 700 characters in the keyword field; all %## will be decoded (plus chara...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if language_name is not specified if you use this field, you don’t need ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: |
+          ZnVsbCBuYW1lIG9mIHNlYXJjaCBlbmdpbmUgbGFuZ3VhZ2UgcmVxdWlyZWQgZmllbGQgaW
+          YgbGFuZ3VhZ2VfY29kZSBpcyBub3Qgc3BlY2lmaWVkIGlmIHlvdSB1c2UgdGhpcyBmaWVs
+          ZCwgeW91IGRvbuKALi4u
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name if you use this field, you don’t ne...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code if you use this field, you do...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-data
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: postback_url datatype required field if you specify postback_url corresponds to the datatype that will be sent to you...
+        body_key: postback_data
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: priority
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "task priority optional field can take the following values: 1 – normal execution priority (set by default) 2 – hi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - app-searches
+      - tasks-ready
+    path: app_data/apple/app_searches/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks that haven’t been collecte...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint_advanced\": null,\n            \"endpoint_html\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - categories
+    path: app_data/apple/categories
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint will provide you with a full list of app categories available on App Store. for more info please visit ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"categories\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - languages
+    path: app_data/apple/languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this endpoint you will receive the list of Apple languages supported in App Data API. for more info please...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"language_code\": null,\n            \"language_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - apple
+      - locations
+    path: app_data/apple/locations
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this endpoint you will receive the list of Apple locations supported in App Data API. for more info please...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"country_iso_code\": null,\n            \"location_code\": null,\n            \"location_name\": null,\n            \"location_name_parent\": null,\n            \"location_type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - errors
+    path: app_data/errors
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: By calling this endpoint you will receive information about the App Data API tasks that returned an error within the ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: start time for filtering results optional field allows filtering results by the datetime parameter within the range o...
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: finish time for filtering results optional field allows filtering results by the datetime parameter within the range ...
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filtered-function
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: return tasks with a certain function use this field to obtain a list of tasks that returned an error filtered by a ce...
+        body_key: filtered_function
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned tasks optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned tasks that responded with an error optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"datetime\": null,\n            \"error_code\": null,\n            \"error_message\": null,\n            \"function\": null,\n            \"http_code\": null,\n            \"http_method\": null,\n            \"http_response\": null,\n            \"http_time\": null,\n            \"http_url\": null,\n            \"id\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-info
+      - task
+    path: app_data/google/app_info/task_post
+    task_get_path: app_data/google/app_info/task_get/advanced
+    method: POST
+    mode: task
+    description: This endpoint will provide you with information about the Google Play application specified in the app_id field of th...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: app-id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: id of the app required field ID of the mobile application on Google Play; you can find the ID in the URL of every app...
+        body_key: app_id
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if language_name is not specified if you use this field, you don’t need ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: |
+          ZnVsbCBuYW1lIG9mIHNlYXJjaCBlbmdpbmUgbGFuZ3VhZ2UgcmVxdWlyZWQgZmllbGQgaW
+          YgbGFuZ3VhZ2VfY29kZSBpcyBub3Qgc3BlY2lmaWVkIGlmIHlvdSB1c2UgdGhpcyBmaWVs
+          ZCwgeW91IGRvbuKALi4u
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name if you use this field, you don’t ne...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code if you use this field, you do...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-data
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: postback_url datatype required field if you specify postback_url corresponds to the datatype that will be sent to you...
+        body_key: postback_data
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: priority
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "task priority optional field can take the following values: 1 – normal execution priority (set by default) 2 – hi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-info
+      - tasks-ready
+    path: app_data/google/app_info/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks that haven’t been collecte...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint_advanced\": null,\n            \"endpoint_html\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-list
+      - task
+    path: app_data/google/app_list/task_post
+    task_get_path: app_data/google/app_list/task_get/advanced
+    method: POST
+    mode: task
+    description: This endpoint will provide you with a list of mobile applications published in the top charts on the Google Play plat...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: age-rating
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: filter results by age rating optional field you can use this field to filter the results by age rating; possible type...
+        body_key: age_rating
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: app-category
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "application category on Google Play optional field you can filter the results by app category; example: family; you c..."
+        body_key: app_category
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: app-collection
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: app collection required field app collection on Google Play from which apps will be collected; you can specify the fo...
+        body_key: app_collection
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: depth
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: parsing depth optional field number of apps to be returned in the API response; we strongly recommend setting the par...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if language_name is not specified if you use this field, you don’t need ...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: |
+          ZnVsbCBuYW1lIG9mIHNlYXJjaCBlbmdpbmUgbGFuZ3VhZ2UgcmVxdWlyZWQgZmllbGQgaW
+          YgbGFuZ3VhZ2VfY29kZSBpcyBub3Qgc3BlY2lmaWVkIGlmIHlvdSB1c2UgdGhpcyBmaWVs
+          ZCwgeW91IGRvbuKALi4u
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name if you use this field, you don’t ne...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code if you use this field, you do...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-data
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: postback_url datatype required field if you specify postback_url corresponds to the datatype that will be sent to you...
+        body_key: postback_data
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: priority
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "task priority optional field can take the following values: 1 – normal execution priority (set by default) 2 – hi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-list
+      - tasks-ready
+    path: app_data/google/app_list/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks that haven’t been collecte...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint_advanced\": null,\n            \"endpoint_html\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-listings
+      - categories
+    path: app_data/google/app_listings/categories
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint will provide you with a full list of app categories available on Google Play. for more info please visi...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"category\": null,\n            \"count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-listings
+      - search
+      - live
+    path: app_data/google/app_listings/search/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: "This endpoint will provide you with a list of apps published on Google Play along with additional information: its ID..."
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: categories
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: app categories optional field the categories you specify are used to search for app listings; you can get the full li...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: description
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: keyword in the app’s description optional field keywords that occur in the description of the app; can contain up t...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned apps optional field default value: 0 if you specify the 10 value, the first t..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: token for subsequent requests optional field provided in the identical filed of the response to each request; use thi...
+        body_key: offset_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: title
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: keyword in the app’s title optional field keywords that occur in the title of the app; can contain up to 200 charac...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned apps optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"count\": null,\n            \"items\": null,\n            \"offset\": null,\n            \"offset_token\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-reviews
+      - task
+    path: app_data/google/app_reviews/task_post
+    task_get_path: app_data/google/app_reviews/task_get/advanced
+    method: POST
+    mode: task
+    description: This endpoint will provide you with reviews published on the Google Play platform for the app specified in the app_id...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: app-id
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: id of the app required field ID of the mobile application on Google Play; you can find the ID in the URL of every app...
+        body_key: app_id
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: depth
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: parsing depth optional field number of reviews to be returned in the API response; we strongly recommend setting the ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code required field if you don’t specify language_name if you use this field, you don’t ne...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language required field if you don’t specify language_code if you use this field, you do...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name if you use this field, you don’t ne...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code if you use this field, you do...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-data
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: postback_url datatype required field if you specify postback_url corresponds to the datatype that will be sent to you...
+        body_key: postback_data
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: priority
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "task priority optional field can take the following values: 1 – normal execution priority (set by default) 2 – hi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rating
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "filter reviews by rating optional field you can use this field to filter the results; possible types of filtering: 5 ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort-by
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "results sorting parameters optional field you can use this field to sort the results; possible types of sorting: newe..."
+        body_key: sort_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-reviews
+      - tasks-ready
+    path: app_data/google/app_reviews/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks that haven’t been collecte...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint_advanced\": null,\n            \"endpoint_html\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-searches
+      - task
+    path: app_data/google/app_searches/task_post
+    task_get_path: app_data/google/app_searches/task_get/advanced
+    method: POST
+    mode: task
+    description: This endpoint will provide you with a list of apps ranking on Google Play for the specified keyword. The returned res...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: depth
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: parsing depth optional field number of results to be returned to be returned from the Google Play SERP; we strongly r...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: keyword required field you can specify up to 700 characters in the keyword field; all %## will be decoded (plus chara...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-code
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: search engine language code optional field if you use this field, you don’t need to specify language_name you can r...
+        body_key: language_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: language-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine language optional field if you use this field, you don’t need to specify language_code y...
+        body_key: language_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-code
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: search engine location code required field if you don’t specify location_name if you use this field, you don’t ne...
+        body_key: location_code
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: location-name
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: full name of search engine location required field if you don’t specify location_code if you use this field, you do...
+        body_key: location_name
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: pingback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: notification URL of a completed task optional field when a task is completed we will notify you by GET request sent t...
+        body_key: pingback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-data
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: postback_url datatype required field if you specify postback_url corresponds to the datatype that will be sent to you...
+        body_key: postback_data
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: postback-url
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: URL for sending task results optional field once the task is completed, we will send a POST request with its results ...
+        body_key: postback_url
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: priority
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "task priority optional field can take the following values: 1 – normal execution priority (set by default) 2 – hi..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": null,\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - app-searches
+      - tasks-ready
+    path: app_data/google/app_searches/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks that haven’t been collecte...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint_advanced\": null,\n            \"endpoint_html\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - categories
+    path: app_data/google/categories
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint will provide you with a full list of app categories available on Google Play. for more info please visi...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"categories\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - languages
+    path: app_data/google/languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this endpoint you will receive the list of Google languages supported in App Data API. for more info pleas...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"language_code\": null,\n            \"language_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - id-list
+    path: app_data/id_list
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint is designed to provide you with a list of IDs and metadata for all App Data tasks created within the sp...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "start time for filtering results required field if include_metadata is set to true, maximum value: a month from curre..."
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "finish time for filtering results required field maximum value: current datetime; must be specified in the UTC format..."
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-metadata
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: "include task metadata in the respond optional field default value: false"
+        body_key: include_metadata
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned task IDs optional field default value: 0 if you specify the 10 value, the fir..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "sorting by task execution time optional field possible values: \"asc\", \"desc\" default value: \"asc\""
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned task IDs optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"cost\": null,\n            \"datetime_done\": null,\n            \"datetime_posted\": null,\n            \"id\": null,\n            \"metadata\": null,\n            \"status\": null,\n            \"url\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - tasks-ready
+    path: app_data/tasks_ready
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: The ‘Tasks Ready’ endpoint is designed to provide you with a list of completed tasks that haven’t been collecte...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_posted\": null,\n            \"endpoint_advanced\": null,\n            \"endpoint_html\": null,\n            \"id\": null,\n            \"se\": null,\n            \"se_type\": null,\n            \"tag\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: app-data
+    subcommand:
+      - google
+      - locations
+    path: app_data/google/locations/{country}
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: By calling this endpoint you will receive the list of Google locations supported in App Data API. for more info pleas...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params:
+      - name: country
+        required: false
+        help: "country ISO code optional field specify the ISO code if you want to filter the list of locations by country example: us"
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"country_iso_code\": null,\n            \"location_code\": null,\n            \"location_name\": null,\n            \"location_name_parent\": null,\n            \"location_type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s

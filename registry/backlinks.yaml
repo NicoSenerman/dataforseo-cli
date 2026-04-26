@@ -1,0 +1,2310 @@
+# Backlinks category — 5 live endpoints (summary / backlinks / referring-domains /
+# anchors / bulk-ranks).
+#
+# Scope: MVP ships 5 of the ~25 Backlinks endpoints DataForSEO exposes. Task-
+# mode variants don't apply here — the whole category is live-only. All five
+# endpoints share the same rolling 1-year data window that the Backlinks API
+# crawler maintains.
+#
+# Flag-naming convention (applied consistently across all 5 entries):
+#   - Long flag names are kebab-case (cobra forbids underscores in long flags).
+#   - body_key: is set to the DataForSEO snake_case key when the flag name
+#     differs, so the outbound POST body uses the API's canonical keys.
+#
+# default_fields: applied only when neither --filter nor --raw is set. Shapes
+# the LLM-first output to the 80/20 keys a human (or model) actually reads.
+# credit_cost values are best-effort — DataForSEO pricing can shift per plan,
+# so every entry's hint ends with "confirm in plan".
+
+entries:
+  - category: backlinks
+    subcommand:
+      - summary
+      - live
+    path: backlinks/summary/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Live backlinks summary for a domain, subdomain, or URL
+    help_text: "Portfolio-level snapshot of a target's backlink profile: rank, total\nbacklinks, referring domains / IPs / subnets, spam score, and the\nTLD / country / platform distributions.\n\n--target accepts a bare domain (example.com), a subdomain\n(blog.example.com), or a full URL (https://example.com/path). Leave\n--include-subdomains at its default (true) for domain-wide stats; flip\nit to false to scope the summary to just the exact host you passed.\n\nData reflects DataForSEO's rolling 1-year crawl window. For per-link\nor per-anchor detail, use `backlinks backlinks live` or\n`backlinks anchors live` respectively.\n"
+    credit_cost: $0.02 per call — confirm in plan
+    example: dfseo backlinks summary live --target example.com --include-subdomains
+    flags:
+      - name: target
+        short: t
+        type: string
+        required: false
+        default: null
+        help: Domain, subdomain, or full URL to summarize (required).
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: Max items in nested distribution lists (1..1000).
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-status-type
+        short: ""
+        type: string
+        required: false
+        default: live
+        help: "Which links to count: live | lost | all."
+        body_key: backlinks_status_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: true
+        help: Include links from subdomains in the result.
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: one_hundred
+        help: "Rank scale: one_hundred | one_thousand."
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: filter the backlinks of your target optional field you can use this field to filter the initial backlinks that will b...
+        body_key: backlinks_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if internal backlinks from subdomains to the target will be excluded from the results optional field if set...
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-indirect-links
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if indirect links to the target will be included in the results optional field if set to true, the results ...
+        body_key: include_indirect_links
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults:
+      backlinks_status_type: live
+      include_subdomains: true
+      rank_scale: one_hundred
+    default_fields:
+      - target
+      - first_seen
+      - lost_date
+      - rank
+      - backlinks
+      - backlinks_spam_score
+      - referring_domains
+      - referring_main_domains
+      - referring_ips
+      - referring_subnets
+      - referring_pages
+      - referring_domains_nofollow
+      - referring_pages_nofollow
+    response_sample: "{\n  \"status_code\": 20000,\n  \"tasks\": [{\n    \"id\": \"04040404-0000-0000-0000-000000000000\",\n    \"status_code\": 20000,\n    \"result\": [{\n      \"target\": \"example.com\",\n      \"first_seen\": \"2015-03-14 09:42:11 +00:00\",\n      \"lost_date\": null,\n      \"rank\": 612,\n      \"backlinks\": 184392,\n      \"backlinks_spam_score\": 12,\n      \"referring_domains\": 4821,\n      \"referring_main_domains\": 4210,\n      \"referring_ips\": 3915,\n      \"referring_subnets\": 3120,\n      \"referring_pages\": 78114,\n      \"referring_domains_nofollow\": 612,\n      \"referring_pages_nofollow\": 5812\n    }]\n  }]\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - backlinks
+      - live
+    path: backlinks/backlinks/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Live list of individual backlinks pointing at a target
+    help_text: "Per-link detail: source URL, target URL, anchor text, dofollow/nofollow,\nfirst/last seen, is_new / is_lost / is_broken flags, plus rank.\n\n--target accepts domain, subdomain, or full URL. --mode controls\ngrouping: as_is (raw list), one_per_domain (dedupe by domain_from),\none_per_anchor (dedupe by anchor text).\n\nPaging via --page-size (default 100, max 1000) and --offset. Rolling 1-year\nwindow. Use --filters / --order-by for server-side shaping — see\nDataForSEO's filter operators (=, in, like, >, <, between).\n"
+    credit_cost: $0.02 per 100 rows — confirm in plan
+    example: dfseo backlinks backlinks live --target example.com --page-size 100 --mode as_is
+    flags:
+      - name: target
+        short: t
+        type: string
+        required: false
+        default: null
+        help: Domain, subdomain, or full URL (required).
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: mode
+        short: ""
+        type: string
+        required: false
+        default: as_is
+        help: "Grouping: as_is | one_per_domain | one_per_anchor."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: Server-side filter expressions (repeatable).
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: Sort rules, e.g. rank,desc (repeatable, max 3).
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: Row offset for pagination.
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-status-type
+        short: ""
+        type: string
+        required: false
+        default: live
+        help: "Which links to include: live | lost | all."
+        body_key: backlinks_status_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: true
+        help: Include links pointing at subdomains of the target.
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-indirect-links
+        short: ""
+        type: bool
+        required: false
+        default: true
+        help: Include canonical / redirect / frame links.
+        body_key: include_indirect_links
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: custom-mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: detailed results grouping type optional field use this object to get a specific number of backlinks per field if you ...
+        body_key: custom_mode
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if internal backlinks from subdomains to the target will be excluded from the results optional field if set...
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: field
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "response field required field if you choose to specify custom_mode possible values: anchor domain_from domain_from_co..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-after-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: token for subsequent requests optional field provided in the identical filed of the response to each request; use thi...
+        body_key: search_after_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: value
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: number of backlinks to return per field required field if you choose to specify custom_mode can be set from 1 to 1000
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned backlinks optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults:
+      backlinks_status_type: live
+      include_indirect_links: true
+      include_subdomains: true
+      limit: 100
+      mode: as_is
+    default_fields:
+      - type
+      - rank
+      - url_from
+      - url_to
+      - domain_from
+      - anchor
+      - is_new
+      - is_lost
+      - first_seen
+      - last_seen
+      - is_broken
+    response_sample: "{\n  \"status_code\": 20000,\n  \"tasks\": [{\n    \"id\": \"05050505-0000-0000-0000-000000000000\",\n    \"status_code\": 20000,\n    \"result\": [{\n      \"target\": \"example.com\",\n      \"total_count\": 184392,\n      \"items_count\": 2,\n      \"items\": [\n        {\"type\":\"backlink\",\"rank\":612,\"url_from\":\"https://news.example-site.test/2024/10/roundup\",\"url_to\":\"https://example.com/\",\"domain_from\":\"news.example-site.test\",\"anchor\":\"example.com\",\"is_new\":false,\"is_lost\":false,\"first_seen\":\"2021-06-02 11:04:42 +00:00\",\"last_seen\":\"2026-04-14 03:12:08 +00:00\",\"is_broken\":false,\"dofollow\":true},\n        {\"type\":\"backlink\",\"rank\":538,\"url_from\":\"https://blog.example-dev.test/guides/deploy\",\"url_to\":\"https://example.com/docs/deploy\",\"domain_from\":\"blog.example-dev.test\",\"anchor\":\"deployment docs\",\"is_new\":true,\"is_lost\":false,\"first_seen\":\"2026-03-09 18:20:11 +00:00\",\"last_seen\":\"2026-04-20 07:04:41 +00:00\",\"is_broken\":false,\"dofollow\":true}\n      ]\n    }]\n  }]\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - referring-domains
+      - live
+    path: backlinks/referring_domains/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Live list of domains referring to a target
+    help_text: "One row per referring domain: rank, total backlinks contributed,\ndofollow count, first_seen / lost_date, broken-link counters, and\ncountry.\n\n--target accepts domain, subdomain, or full URL. --include-subdomains\n(default true) widens the target to \"everything under the registered\ndomain\"; --exclude-internal-backlinks (default true) drops self-links.\n\nPaging via --page-size (default 100, max 1000) and --offset. Rolling 1-year\nwindow. Server-side filters/sort via --filters and --order-by.\n"
+    credit_cost: $0.02 per 100 rows — confirm in plan
+    example: dfseo backlinks referring-domains live --target example.com --page-size 100 --order-by "rank,desc"
+    flags:
+      - name: target
+        short: t
+        type: string
+        required: false
+        default: null
+        help: Domain, subdomain, or full URL (required).
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: Server-side filter expressions (repeatable).
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: Sort rules, e.g. rank,desc (repeatable, max 3).
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: Row offset for pagination.
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-status-type
+        short: ""
+        type: string
+        required: false
+        default: live
+        help: "Which links to include: live | lost | all."
+        body_key: backlinks_status_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: true
+        help: Include subdomains of the target.
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: true
+        help: Drop self-links (same registered domain).
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: filter the backlinks of your target optional field you can use this field to filter the initial backlinks that will b...
+        body_key: backlinks_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-indirect-links
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if indirect links to the target will be included in the results optional field if set to true, the results ...
+        body_key: include_indirect_links
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned domains optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults:
+      backlinks_status_type: live
+      exclude_internal_backlinks: true
+      include_subdomains: true
+      limit: 100
+    default_fields:
+      - domain
+      - rank
+      - backlinks
+      - first_seen
+      - lost_date
+      - dofollow
+      - referring_pages
+      - country
+    response_sample: "{\n  \"status_code\": 20000,\n  \"tasks\": [{\n    \"id\": \"06060606-0000-0000-0000-000000000000\",\n    \"status_code\": 20000,\n    \"result\": [{\n      \"target\": \"example.com\",\n      \"total_count\": 4821,\n      \"items_count\": 2,\n      \"items\": [\n        {\"type\":\"referring_domain\",\"domain\":\"news.example-site.test\",\"rank\":691,\"backlinks\":8421,\"first_seen\":\"2019-02-14 11:10:00 +00:00\",\"lost_date\":null,\"dofollow\":7120,\"referring_pages\":78,\"country\":\"US\"},\n        {\"type\":\"referring_domain\",\"domain\":\"blog.example-dev.test\",\"rank\":578,\"backlinks\":1214,\"first_seen\":\"2022-08-09 14:21:42 +00:00\",\"lost_date\":null,\"dofollow\":1104,\"referring_pages\":24,\"country\":\"GB\"}\n      ]\n    }]\n  }]\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - anchors
+      - live
+    path: backlinks/anchors/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Live list of anchor texts used to link to a target
+    help_text: "One row per distinct anchor text: total backlinks using it, unique\nreferring_domains, dofollow count, first_seen / lost_date, rank.\n\n--target accepts domain, subdomain, or full URL. Empty-string anchors\nappear as their own row — common for image-only links. Rolling 1-year\nwindow.\n\nPaging via --page-size (default 100, max 1000) and --offset. Use --filters\n(e.g. \"backlinks,>,5\") to trim noise, and --order-by\n(e.g. \"referring_domains,desc\") to rank.\n"
+    credit_cost: $0.02 per 100 rows — confirm in plan
+    example: dfseo backlinks anchors live --target example.com --page-size 100 --order-by "backlinks,desc"
+    flags:
+      - name: target
+        short: t
+        type: string
+        required: false
+        default: null
+        help: Domain, subdomain, or full URL (required).
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: Server-side filter expressions (repeatable).
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: Sort rules, e.g. backlinks,desc (repeatable, max 3).
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: Row offset for pagination.
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-status-type
+        short: ""
+        type: string
+        required: false
+        default: live
+        help: "Which links to include: live | lost | all."
+        body_key: backlinks_status_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: true
+        help: Include subdomains of the target.
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: true
+        help: Drop self-links (same registered domain).
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: filter the backlinks of your target optional field you can use this field to filter the initial backlinks that will b...
+        body_key: backlinks_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-indirect-links
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if indirect links to the target will be included in the results optional field if set to true, the results ...
+        body_key: include_indirect_links
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned anchors optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults:
+      backlinks_status_type: live
+      exclude_internal_backlinks: true
+      include_subdomains: true
+      limit: 100
+    default_fields:
+      - anchor
+      - rank
+      - backlinks
+      - referring_domains
+      - first_seen
+      - lost_date
+      - dofollow
+    response_sample: "{\n  \"status_code\": 20000,\n  \"tasks\": [{\n    \"id\": \"07070707-0000-0000-0000-000000000000\",\n    \"status_code\": 20000,\n    \"result\": [{\n      \"target\": \"example.com\",\n      \"total_count\": 9420,\n      \"items_count\": 2,\n      \"items\": [\n        {\"type\":\"anchor\",\"anchor\":\"example.com\",\"rank\":658,\"backlinks\":42011,\"referring_domains\":2104,\"first_seen\":\"2015-03-14 09:42:11 +00:00\",\"lost_date\":null,\"dofollow\":38011},\n        {\"type\":\"anchor\",\"anchor\":\"deployment docs\",\"rank\":441,\"backlinks\":612,\"referring_domains\":88,\"first_seen\":\"2022-10-01 07:11:12 +00:00\",\"lost_date\":null,\"dofollow\":580}\n      ]\n    }]\n  }]\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - bulk-ranks
+      - live
+    path: backlinks/bulk_ranks/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Live bulk rank scores for up to 1000 domains or URLs
+    help_text: |
+      Cheap rank-only lookup for a batch of targets. Returns one row per
+      input target with its rank score on the chosen scale.
+
+      --targets accepts up to 1000 entries (repeat the flag or pass comma-
+      separated). Each target can be a domain, subdomain, or full URL.
+      --rank-scale is one_hundred (0..100) or one_thousand (0..1000); the
+      CLI default is one_hundred for human-friendly numbers.
+
+      Rolling 1-year window like the rest of the category. Use this when you
+      need authority signal for many targets at once without the full
+      summary payload.
+    credit_cost: $0.02 per 100 targets — confirm in plan
+    example: dfseo backlinks bulk-ranks live --targets example.com,example.org --rank-scale one_hundred
+    flags:
+      - name: targets
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: Domains, subdomains, or URLs to rank. Pass directly, or pipe via --file <txt|csv|json> / stdin (FR-028, FR-029). Auto-chunked at 100 per call (FR-030).
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: one_hundred
+        help: "Rank scale: one_hundred | one_thousand."
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults:
+      rank_scale: one_hundred
+    default_fields:
+      - target
+      - rank
+    response_sample: "{\n  \"status_code\": 20000,\n  \"tasks\": [{\n    \"id\": \"08080808-0000-0000-0000-000000000000\",\n    \"status_code\": 20000,\n    \"result\": [{\n      \"target\": \"example.com\",\n      \"items_count\": 3,\n      \"items\": [\n        {\"target\":\"example.com\",\"rank\":61,\"se_type\":\"backlinks\"},\n        {\"target\":\"example.org\",\"rank\":48,\"se_type\":\"backlinks\"},\n        {\"target\":\"https://www.apple.com/iphone/\",\"rank\":85,\"se_type\":\"backlinks\"}\n      ]\n    }]\n  }]\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - available-filters
+    path: backlinks/available_filters
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: Backlinks API features plenty of parameters that support custom filtration. By applying filters to your POST requests...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"anchors\": null,\n            \"backlinks\": null,\n            \"competitors\": null,\n            \"content_duplicates\": null,\n            \"domain_intersection\": null,\n            \"domain_pages\": null,\n            \"domain_pages_summary\": null,\n            \"page_intersection\": null,\n            \"referring_domains\": null,\n            \"referring_networks\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - bulk-backlinks
+      - live
+    path: backlinks/bulk_backlinks/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the number of backlinks pointing to domains, subdomains, and pages specified in t...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: targets
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: domains, subdomains or webpages to get the number of backlinks for required field you can set up to 1000 domains, sub...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - bulk-new-lost-backlinks
+      - live
+    path: backlinks/bulk_new_lost_backlinks/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the number of new and lost backlinks for the domains, subdomains, and pages speci...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field this field indicates the date which will be used as a threshold for ne...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: targets
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: domains, subdomains or webpages to get new & lost backlinks for required field you can set up to 1000 domains, subdom...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - bulk-new-lost-referring-domains
+      - live
+    path: backlinks/bulk_new_lost_referring_domains/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the number of referring domains pointing to the domains, subdomains and pages spe...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field this field indicates the date which will be used as a threshold for ne...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: targets
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: domains, subdomains or webpages to get new & lost referring domains for required field you can set up to 1000 domains...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - bulk-pages-summary
+      - live
+    path: backlinks/bulk_pages_summary/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with a comprehensive overview of backlinks and related data for a bulk of up to 1000 p...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if the subdomains of the target will be included in the search optional field if set to false, the subdomai...
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: targets
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: domains, subdomains or webpages to get summary data for required field a domain or a subdomain should be specified wi...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - bulk-referring-domains
+      - live
+    path: backlinks/bulk_referring_domains/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the number of referring domains pointing to domains, subdomains, and pages specif...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: targets
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: domains, subdomains or webpages to get the number of referring domains for required field you can set up to 1000 doma...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - bulk-spam-score
+      - live
+    path: backlinks/bulk_spam_score/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with spam scores of the domains, subdomains, and pages you specified in the targets ar...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: targets
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: domains, subdomains or webpages to get rank for required field you can set up to 1000 domains, subdomains or webpages...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - competitors
+      - live
+    path: backlinks/competitors/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with a list of competitors that share some part of the backlink profile with a target ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if internal backlinks from subdomains to the target will be excluded from the results optional field if set...
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-large-domains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates whether large domain will appear in results optional field if set to true, the results from the large domai...
+        body_key: exclude_large_domains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: main-domain
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if only main domain of the target will be included in the search optional field if set to true, only the ma...
+        body_key: main_domain
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned domains optional field default value: 0 if you specify the 10 value, the firs..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: domain, subdomain or webpage to get competitor domains for required field a domain or a subdomain should be specified...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned domains optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - domain-intersection
+      - live
+    path: backlinks/domain_intersection/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the list of domains pointing to the specified websites. This endpoint is especial...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: backlinks-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: filter the backlinks of your target optional field you can use this field to filter the initial backlinks that will b...
+        body_key: backlinks_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-status-type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: set what backlinks to return and count optional field you can use this field to choose what backlinks will be returne...
+        body_key: backlinks_status_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates whether the backlinks from subdomains of the target are excluded optional field if set to false, the backli...
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-targets
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: domains, subdomains or webpages you want to exclude optional field you can specify up to 10 domains, subdomains or we...
+        body_key: exclude_targets
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-indirect-links
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if indirect links to the targets will be included in the results optional field if set to true, the results...
+        body_key: include_indirect_links
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if the subdomains of the target will be included in the search optional field if set to false, the subdomai...
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: intersection-mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: indicates whether to intersect backlinks optional field use this field to intersect or merge results for the specifie...
+        body_key: intersection_mode
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the array of returned results optional field default value: 0 if you specify the 10 value, the first ten ba..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: targets
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: domains, subdomains or webpages to get links for required field you can set up to 20 domains, subdomains or webpages ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned results optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"targets\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - domain-pages
+      - live
+    path: backlinks/domain_pages/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with a detailed overview of domain pages with backlink data for each page. for more in...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: backlinks-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: filter the backlinks of your target optional field you can use this field to filter the initial backlinks that will b...
+        body_key: backlinks_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-status-type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: set what backlinks to return and count optional field you can use this field to choose what backlinks will be returne...
+        body_key: backlinks_status_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if internal backlinks from subdomains to the target will be excluded from the results optional field if set...
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if the subdomains of the target will be included in the search optional field if set to false, the subdomai...
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned pages optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "domain or subdomain required field a domain or a subdomain should be specified without https:// and www. example: for..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned pages optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"target\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - domain-pages-summary
+      - live
+    path: backlinks/domain_pages_summary/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with detailed summary data on all backlinks and related metrics for each page of the t...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: backlinks-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: filter the backlinks of your target optional field you can use this field to filter the initial backlinks that will b...
+        body_key: backlinks_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-status-type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: set what backlinks to return and count optional field you can use this field to choose what backlinks will be returne...
+        body_key: backlinks_status_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates whether the backlinks from subdomains of the target are excluded optional field if set to false, backlinks ...
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-indirect-links
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if indirect links to the target will be included in the results optional field if set to true, the results ...
+        body_key: include_indirect_links
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if the subdomains of the target domain will be included in the search optional field if set to false, the s...
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned anchors optional field default value: 0 if you specify the 10 value, the firs..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: domain, subdomain or webpage to get summary data for required field a domain or a subdomain should be specified witho...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned anchors optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"target\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - errors
+    path: backlinks/errors
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: By calling this endpoint you will receive information about the Backlinks API tasks that returned an error within the...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: start time for filtering results optional field allows filtering results by the datetime parameter within the range o...
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: finish time for filtering results optional field allows filtering results by the datetime parameter within the range ...
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filtered-function
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: return tasks with a certain function use this field to obtain a list of tasks that returned an error filtered by a ce...
+        body_key: filtered_function
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned tasks optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned tasks that responded with an error optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"datetime\": null,\n            \"error_code\": null,\n            \"error_message\": null,\n            \"function\": null,\n            \"http_code\": null,\n            \"http_method\": null,\n            \"http_response\": null,\n            \"http_time\": null,\n            \"http_url\": null,\n            \"id\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - history
+      - live
+    path: backlinks/history/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with historical backlinks data back to the beginning of 2019. You can receive the numb...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field minimum value 2019-01-01 if you don’t specify this field, the minimu...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: domain required field a domain should be specified without https:// and www.
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_from\": null,\n            \"date_to\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"target\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - id-list
+    path: backlinks/id_list
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint is designed to provide you with a list of IDs and metadata for all Backlinks tasks created within the s...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "start time for filtering results required field if include_metadata is set to true, maximum value: a month from curre..."
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "finish time for filtering results required field maximum value: current datetime; must be specified in the UTC format..."
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-metadata
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: "include task metadata in the respond optional field default value: false"
+        body_key: include_metadata
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned task IDs optional field default value: 0 if you specify the 10 value, the fir..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "sorting by task execution time optional field possible values: \"asc\", \"desc\" default value: \"asc\""
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned task IDs optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"cost\": null,\n            \"datetime_done\": null,\n            \"datetime_posted\": null,\n            \"id\": null,\n            \"metadata\": null,\n            \"status\": null,\n            \"url\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - index
+    path: backlinks/index
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint will provide you with the total number of backlinks, domains, and pages our database contains for the m...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"index_history\": null,\n            \"total_backlinks\": null,\n            \"total_pages\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - page-intersection
+      - live
+    path: backlinks/page_intersection/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the list of referring pages pointing to the specified targets. It is especially u...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: backlinks-status-type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: set what backlinks to return and count optional field you can use this field to choose what backlinks will be returne...
+        body_key: backlinks_status_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if internal backlinks from subdomains to the target will be excluded from the results optional field if set...
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-targets
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: domains, subdomains or webpages you want to exclude optional field you can set up to 10 domains, subdomains or webpag...
+        body_key: exclude_targets
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-indirect-links
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if indirect links to the targets will be included in the results optional field if set to true, the results...
+        body_key: include_indirect_links
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if the subdomains of the targets will be included in the search optional field if set to false, the subdoma...
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: intersection-mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: indicates whether to intersect backlinks optional field use this field to intersect or merge results for the specifie...
+        body_key: intersection_mode
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of the returned backlinks optional field default value: 0 if you specify the 10 value, th..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: targets
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: domains, subdomains or webpages to get links for required field you can set up to 20 domains, subdomains or webpages ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned backlinks optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"targets\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - referring-networks
+      - live
+    path: backlinks/referring_networks/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with a detailed overview of referring IPs and subnets pointing to the target you speci...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: backlinks-filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: filter the backlinks of your target optional field you can use this field to filter the initial backlinks that will b...
+        body_key: backlinks_filters
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: backlinks-status-type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: set what backlinks to return and count optional field you can use this field to choose what backlinks will be returne...
+        body_key: backlinks_status_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: exclude-internal-backlinks
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates whether the backlinks from subdomains of the target are excluded optional field if set to false, the backli...
+        body_key: exclude_internal_backlinks
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-indirect-links
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if indirect links to the target will be included in the results optional field if set to true, the results ...
+        body_key: include_indirect_links
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if the subdomains of the target will be included in the search optional field if set to false, the subdomai...
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: network-address-type
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "indicates the type of network to get data for optional field possible values: ip, subnet default value: ip"
+        body_key: network_address_type
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned networks optional field default value: 0 if you specify the 10 value, the fir..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rules optional field you can use the same values as in the filters array to sort the results possible...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: domain, subdomain or webpage to get referring networks for required field a domain or a subdomain should be specified...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned networks optional field default value: 100 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"target\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - timeseries-new-lost-summary
+      - live
+    path: backlinks/timeseries_new_lost_summary/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with the number of new and lost backlinks and referring domains for the domain specifi...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field this field indicates the date which will be used as a threshold for ne...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: group-range
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "time range which will be used to group the results optional field default value: month possible values: day, week, mo..."
+        body_key: group_range
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if the subdomains of the target will be included in the search optional field if set to false, the subdomai...
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "domain to get data for required field a domain should be specified without https:// and www. example: \"forbes.com\""
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_from\": null,\n            \"date_to\": null,\n            \"group_range\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"target\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: backlinks
+    subcommand:
+      - timeseries-summary
+      - live
+    path: backlinks/timeseries_summary/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with an overview of backlink data for the target domain available during a period betw...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: starting date of the time range optional field this field indicates the date which will be used as a threshold for su...
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: group-range
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "time range which will be used to group the results optional field default value: month possible values: day, week, mo..."
+        body_key: group_range
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-subdomains
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: indicates if the subdomains of the target will be included in the search optional field if set to false, the subdomai...
+        body_key: include_subdomains
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: rank-scale
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: defines the scale used for calculating and displaying the rank, domain_from_rank, and page_from_rank values optional ...
+        body_key: rank_scale
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "domain to get data for required field a domain should be specified without https:// and www. example: \"forbes.com\""
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_from\": null,\n            \"date_to\": null,\n            \"group_range\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"target\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s

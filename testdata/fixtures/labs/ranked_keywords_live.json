@@ -1,0 +1,179 @@
+{
+  "version": "0.1.20240401",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "1.67 sec.",
+  "cost": 0.0205,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "04242024-0000-0000-0000-000000000004",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "1.60 sec.",
+      "cost": 0.0205,
+      "result_count": 1,
+      "path": [
+        "v3",
+        "dataforseo_labs",
+        "google",
+        "ranked_keywords",
+        "live"
+      ],
+      "data": {
+        "api": "dataforseo_labs",
+        "function": "ranked_keywords",
+        "se_type": "google",
+        "target": "example.com",
+        "location_code": 2840,
+        "language_code": "en",
+        "limit": 4
+      },
+      "result": [
+        {
+          "se_type": "google",
+          "target": "example.com",
+          "location_code": 2840,
+          "language_code": "en",
+          "total_count": 18724,
+          "items_count": 4,
+          "offset": 0,
+          "metrics": {
+            "organic": {
+              "pos_1": 12,
+              "pos_2_3": 88,
+              "pos_4_10": 431,
+              "pos_11_20": 612,
+              "pos_21_30": 758,
+              "etv": 412900,
+              "count": 18724
+            }
+          },
+          "items": [
+            {
+              "se_type": "google",
+              "keyword_data": {
+                "keyword": "example domain",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "search_volume": 40500,
+                  "cpc": 0.18,
+                  "competition": 0.12,
+                  "competition_level": "LOW"
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 22
+                }
+              },
+              "ranked_serp_element": {
+                "serp_item": {
+                  "type": "organic",
+                  "rank_group": 1,
+                  "rank_absolute": 1,
+                  "position": "left",
+                  "domain": "example.com",
+                  "title": "Example Domain",
+                  "url": "https://example.com/",
+                  "description": "This domain is for use in illustrative examples.",
+                  "etv": 29160
+                }
+              }
+            },
+            {
+              "se_type": "google",
+              "keyword_data": {
+                "keyword": "example.com",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "search_volume": 14800,
+                  "cpc": 0.11,
+                  "competition": 0.08,
+                  "competition_level": "LOW"
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 15
+                }
+              },
+              "ranked_serp_element": {
+                "serp_item": {
+                  "type": "organic",
+                  "rank_group": 1,
+                  "rank_absolute": 1,
+                  "position": "left",
+                  "domain": "example.com",
+                  "title": "Example Domain",
+                  "url": "https://example.com/",
+                  "description": "This domain is for illustrative examples.",
+                  "etv": 10660
+                }
+              }
+            },
+            {
+              "se_type": "google",
+              "keyword_data": {
+                "keyword": "rfc 2606",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "search_volume": 1600,
+                  "cpc": 0.00,
+                  "competition": 0.03,
+                  "competition_level": "LOW"
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 34
+                }
+              },
+              "ranked_serp_element": {
+                "serp_item": {
+                  "type": "organic",
+                  "rank_group": 4,
+                  "rank_absolute": 4,
+                  "position": "left",
+                  "domain": "example.com",
+                  "title": "Example Domain",
+                  "url": "https://example.com/",
+                  "description": "Reserved example domain per RFC 2606.",
+                  "etv": 96
+                }
+              }
+            },
+            {
+              "se_type": "google",
+              "keyword_data": {
+                "keyword": "reserved tlds",
+                "location_code": 2840,
+                "language_code": "en",
+                "keyword_info": {
+                  "search_volume": 720,
+                  "cpc": 0.00,
+                  "competition": 0.02,
+                  "competition_level": "LOW"
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 41
+                }
+              },
+              "ranked_serp_element": {
+                "serp_item": {
+                  "type": "organic",
+                  "rank_group": 6,
+                  "rank_absolute": 6,
+                  "position": "left",
+                  "domain": "example.com",
+                  "title": "Example Domain",
+                  "url": "https://example.com/",
+                  "description": "Example of a reserved TLD per RFC 2606.",
+                  "etv": 22
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

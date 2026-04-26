@@ -1,0 +1,929 @@
+entries:
+  - category: domain-analytics
+    subcommand:
+      - errors
+    path: domain_analytics/errors
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: By calling this endpoint you will receive information about the Domain Analytics API tasks that returned an error wit...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: start time for filtering results optional field allows filtering results by the datetime parameter within the range o...
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: finish time for filtering results optional field allows filtering results by the datetime parameter within the range ...
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filtered-function
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: return tasks with a certain function use this field to obtain a list of tasks that returned an error filtered by a ce...
+        body_key: filtered_function
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned tasks optional field default value: 0 if you specify the 10 value, the first ..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned tasks that responded with an error optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"datetime\": null,\n            \"error_code\": null,\n            \"error_message\": null,\n            \"function\": null,\n            \"http_code\": null,\n            \"http_method\": null,\n            \"http_response\": null,\n            \"http_time\": null,\n            \"http_url\": null,\n            \"id\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - id-list
+    path: domain_analytics/id_list
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint is designed to provide you with a list of IDs and metadata for all Domain Analytics tasks created withi...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: datetime-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "start time for filtering results required field if include_metadata is set to true, maximum value: a month from curre..."
+        body_key: datetime_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: datetime-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "finish time for filtering results required field maximum value: current datetime; must be specified in the UTC format..."
+        body_key: datetime_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: include-metadata
+        short: ""
+        type: bool
+        required: false
+        default: null
+        help: "include task metadata in the respond optional field default value: false"
+        body_key: include_metadata
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned task IDs optional field default value: 0 if you specify the 10 value, the fir..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: sort
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "sorting by task execution time optional field possible values: \"asc\", \"desc\" default value: \"asc\""
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned task IDs optional field default value: 1000 maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"cost\": null,\n            \"datetime_done\": null,\n            \"datetime_posted\": null,\n            \"id\": null,\n            \"metadata\": null,\n            \"status\": null,\n            \"url\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - aggregation-technologies
+      - live
+    path: domain_analytics/technologies/aggregation_technologies/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: The Aggregation Technologies endpoint will provide you with a list of the most popular technologies websites use alon...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: category
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: id of the target technology category required field if you don’t specify group, keyword or technology at least one ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: group
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: id of the target technology group required field if you don’t specify technology, category or keyword at least one ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-categories-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of returned technology categories within the same group optional field you can use this field to limit...
+        body_key: internal_categories_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-groups-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of returned technology groups optional field you can use this field to limit the number of items with ...
+        body_key: internal_groups_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of items with identical "category", "group", and "technology" optional field if you use this field, th...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-technologies-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of returned technologies within the same category optional field you can use this field to limit the n...
+        body_key: internal_technologies_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keyword
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target keyword in the domain’s meta keywords required field if you don’t specify group, category or technology at...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "search mode optional field possible search mode types: as_is – search for results exactly matching the specified gr..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned domains optional field default value: 0 maximum value: 9999 if you specify th..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "results sorting rules optional field you can use the following values to sort the results: groups_count, categories_c..."
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: technology
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target technology required field if you don’t specify group, keyword or category at least one field (group, categor...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned technologies optional field default value: 100 maximum value: 10000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"offset\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - available-filters
+    path: domain_analytics/technologies/available_filters
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: Here you will find all the necessary information about filters that can be used with Domain Analytics Technologies AP...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"aggregation_technologies\": null,\n            \"domains_by_html_terms\": null,\n            \"domains_by_technology\": null,\n            \"technologies_summary\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - domain-technologies
+      - live
+    path: domain_analytics/technologies/domain_technologies/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: Using this endpoint you will get a list of technologies used in a particular domain. for more info please visit 'http...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: target
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "target domain required field domain name of the website to analyze Note: results will be returned for the specified d..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - domain
+      - title
+      - description
+      - domain_rank
+      - country_iso_code
+      - language_code
+      - technologies
+      - emails
+      - social_graph_urls
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"content_language_code\": null,\n            \"country_iso_code\": null,\n            \"description\": null,\n            \"domain\": null,\n            \"domain_rank\": null,\n            \"emails\": null,\n            \"language_code\": null,\n            \"last_visited\": null,\n            \"meta_keywords\": null,\n            \"phone_numbers\": null,\n            \"social_graph_urls\": null,\n            \"technologies\": null,\n            \"title\": null,\n            \"type\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - domains-by-html-terms
+      - live
+    path: domain_analytics/technologies/domains_by_html_terms/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint provides domains based on the HTML terms they use on their homepage. In addition to the list of domains...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: target keywords in the domain’s title, description or meta keywords optional field UTF-8 encoding maximum number of...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "search mode optional field possible search mode types: strict_entry – search for results exactly matching the order..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned domains optional field default value: 0 if you specify the 10 value, the firs..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: token for subsequent requests optional field provided in the identical filed of the response to each request; use thi...
+        body_key: offset_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "results sorting rules optional field available fields: domain_rank, domain, last_visited, country_iso_code, language_..."
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: search-terms
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: target search terms required field specify target HTML elements, tags, attributes, their content or all of the above ...
+        body_key: search_terms
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned domains optional field default value: 100 maximum value: 10000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"offset\": null,\n            \"offset_token\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - domains-by-technology
+      - live
+    path: domain_analytics/technologies/domains_by_technology/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint provides domains based on the technology they use. In addition to the list of domains, you will also ge...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: categories
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: ids of the target technology categories required field if you don’t specify groups, technology_paths, keywords or t...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: groups
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: ids of the target technology groups required field if you don’t specify technologies, technology_paths, keywords or...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: target keywords in the domain’s title, description or meta keywords required field if you don’t specify groups, t...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "search mode optional field possible search mode types: as_is – search for results exactly matching the specified gr..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned domains optional field default value: 0 if you specify the 10 value, the firs..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: token for subsequent requests optional field provided in the identical filed of the response to each request; use thi...
+        body_key: offset_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: "results sorting rules optional field available fields: domain_rank, domain, last_visited, country_iso_code, language_..."
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: technologies
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: target technologies required field if you don’t specify groups, technology_paths, keywords or categories you can fi...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: technology-paths
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: target technology paths required field if you don’t specify groups, technologies, keywords or categories at least o...
+        body_key: technology_paths
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned domains optional field default value: 100 maximum value: 10000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"offset\": null,\n            \"offset_token\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - languages
+    path: domain_analytics/technologies/languages
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: You will receive the list of languages by calling this API. As a response of the API server, you will receive JSON-en...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"language_code\": null,\n            \"language_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - locations
+    path: domain_analytics/technologies/locations
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: You will receive the list of locations by this API call. for more info please visit 'https://docs.dataforseo.com/v3/d...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"country_iso_code\": null,\n            \"location_name\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - technologies-summary
+      - live
+    path: domain_analytics/technologies/technologies_summary/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: The Technologies Summary endpoint will provide you with the number of domains across different countries and language...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: categories
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: ids of the target technology categories required field if you don’t specify groups, technology_paths, technologies,...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parameters optional field you can add several filters at once (8 filters maximum) you shou...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: groups
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: ids of the target technology groups required field if you don’t specify technologies, technology_paths, categories,...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: internal-list-limit
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: maximum number of elements within internal arrays optional field you can use this field to limit the number of elemen...
+        body_key: internal_list_limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: keywords
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: target keywords in the domain’s title, description or meta keywords required field if you don’t specify groups, t...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: mode
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "search mode optional field possible search mode types: as_is – search for results exactly matching the specified gr..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: technologies
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: target technologies required field if you don’t specify groups, technology_paths, categories, or keywords you can f...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: technology-paths
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: target technology paths required field if you don’t specify groups, technologies and categories each technology pat...
+        body_key: technology_paths
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"content_languages\": null,\n            \"countries\": null,\n            \"keywords\": null,\n            \"languages\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - technologies
+    path: domain_analytics/technologies/technologies
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: This endpoint will provide you with the full list of available technologies structured by technology groups and categ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"groups\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - technologies
+      - technology-stats
+      - live
+    path: domain_analytics/technologies/technology_stats/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: The Technology Stats endpoint will provide you with historical data on the number of domains across different countri...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: date-from
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: "starting date of the time range optional field minimum value: 2022-10-31 if you don’t specify this field, the minim..."
+        body_key: date_from
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: date-to
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: ending date of the time range optional field if you don’t specify this field, the today’s date will be used by de...
+        body_key: date_to
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifier optional field the character limit is 255 you can use this parameter to identify the tas...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: technology
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: target technology required field you can find the full list of technologies you can specify here on this page example...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"date_from\": null,\n            \"date_to\": null,\n            \"items\": null,\n            \"items_count\": null,\n            \"technology\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - whois
+      - available-filters
+    path: domain_analytics/whois/available_filters
+    task_get_path: ""
+    method: GET
+    mode: live
+    description: Here you will find all the necessary information about filters that can be used with Domain Analytics Whois API. for ...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags: []
+    path_params: []
+    defaults: {}
+    default_fields: []
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"overview\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
+  - category: domain-analytics
+    subcommand:
+      - whois
+      - overview
+      - live
+    path: domain_analytics/whois/overview/live
+    task_get_path: ""
+    method: POST
+    mode: live
+    description: This endpoint will provide you with Whois data enriched with backlink stats, and ranking and traffic info from organi...
+    help_text: ""
+    credit_cost: ""
+    example: ""
+    flags:
+      - name: filters
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: array of results filtering parametersoptional fieldyou can add several filters at once (8 filters maximum)you should ...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "offset in the results array of returned itemsoptional fielddefault value: 0if you specify the 10 value, the first ten..."
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: offset-token
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: token for subsequent requestsoptional fieldprovided in the identical filed of the response to each request;use this p...
+        body_key: offset_token
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: order-by
+        short: ""
+        type: stringSlice
+        required: false
+        default: null
+        help: results sorting rulesoptional fieldyou can use the same values as in the filters array to sort the resultspossible so...
+        body_key: order_by
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: tag
+        short: ""
+        type: string
+        required: false
+        default: null
+        help: user-defined task identifieroptional fieldthe character limit is 255you can use this parameter to identify the task a...
+        body_key: ""
+        query_key: ""
+        batch: false
+        batch_size: 0
+      - name: page-size
+        short: ""
+        type: int
+        required: false
+        default: null
+        help: "the maximum number of returned domainsoptional fielddefault value: 100maximum value: 1000"
+        body_key: limit
+        query_key: ""
+        batch: false
+        batch_size: 0
+    path_params: []
+    defaults: {}
+    default_fields:
+      - domain
+      - registered
+      - registrar
+      - created_datetime
+      - expiration_datetime
+      - tld
+      - metrics
+      - backlinks_info
+    response_sample: "{\n  \"_note\": \"stub generated from OpenAPI response schema; structure only, values are placeholders\",\n  \"sample\": {\n    \"cost\": 0,\n    \"status_code\": 0,\n    \"status_message\": \"\",\n    \"tasks\": [\n      {\n        \"cost\": 0,\n        \"data\": null,\n        \"id\": \"\",\n        \"path\": [\n          \"\"\n        ],\n        \"result\": [\n          {\n            \"items\": null,\n            \"items_count\": null,\n            \"offset\": null,\n            \"offset_token\": null,\n            \"total_count\": null\n          }\n        ],\n        \"result_count\": 0,\n        \"status_code\": 0,\n        \"status_message\": \"\",\n        \"time\": \"\"\n      }\n    ],\n    \"tasks_count\": 0,\n    \"tasks_error\": 0,\n    \"time\": \"\",\n    \"version\": \"\"\n  }\n}\n"
+    response_sample_ref: ""
+    ttl_override: 0s
