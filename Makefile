@@ -11,7 +11,7 @@
 .PHONY: build run test lint vet fmt tidy clean release release-snapshot generate-registry generate-registry-dry generate-samples generate-samples-dry
 
 DFSEO_VERSION ?= $(shell git describe --tags --abbrev=0 2>/dev/null || echo 0.0.0-dev)
-LDFLAGS = -s -w -X github.com/klixpert/dfseo/internal/version.Version=$(DFSEO_VERSION)
+LDFLAGS = -s -w -X github.com/KLIXPERT-io/dataforseo-cli/internal/version.Version=$(DFSEO_VERSION)
 
 build:
 	go build -ldflags "$(LDFLAGS)" -o bin/dfseo ./cmd/dfseo

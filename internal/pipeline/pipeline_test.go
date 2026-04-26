@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 )
 
 // helper to marshal any Go value to JSON for feeding into Run.

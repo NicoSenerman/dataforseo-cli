@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/klixpert/dfseo/internal/cli"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cli"
 )
 
 // TestLogOff_PreRunSetsEnvVar exercises the FR-043 plumbing path: when the

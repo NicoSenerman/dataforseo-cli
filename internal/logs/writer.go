@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/config"
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 )
 
 // Default rotation knobs per FR-041.

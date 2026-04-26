@@ -11,13 +11,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/auth"
-	"github.com/klixpert/dfseo/internal/cache"
-	"github.com/klixpert/dfseo/internal/cli"
-	"github.com/klixpert/dfseo/internal/config"
-	"github.com/klixpert/dfseo/internal/httpclient"
-	"github.com/klixpert/dfseo/internal/logs"
-	"github.com/klixpert/dfseo/internal/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/auth"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cache"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cli"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/httpclient"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/logs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/registry"
 	"github.com/spf13/cobra"
 )
 

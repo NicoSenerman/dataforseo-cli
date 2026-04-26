@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/auth"
-	"github.com/klixpert/dfseo/internal/cli"
-	"github.com/klixpert/dfseo/internal/config"
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/auth"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cli"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 )

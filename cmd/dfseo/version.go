@@ -4,13 +4,13 @@ import (
 	"fmt"
 	"runtime"
 
-	"github.com/klixpert/dfseo/internal/version"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/version"
 	"github.com/spf13/cobra"
 )
 
 // Sourced from internal/version so main.Version stays a thin alias.
 // -ldflags builds can still target either symbol; release scripts should prefer
-// `-X github.com/klixpert/dfseo/internal/version.Version=...`.
+// `-X github.com/KLIXPERT-io/dataforseo-cli/internal/version.Version=...`.
 
 var versionShort bool
 

@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/auth"
-	"github.com/klixpert/dfseo/internal/config"
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/httpclient"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/auth"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/httpclient"
 )
 
 // testCreds is a canonical pair used across tests — any non-empty pair works.

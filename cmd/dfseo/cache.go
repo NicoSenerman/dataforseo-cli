@@ -12,8 +12,8 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/klixpert/dfseo/internal/cache"
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cache"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 	"github.com/spf13/cobra"
 )
 

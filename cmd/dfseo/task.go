@@ -10,13 +10,13 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/klixpert/dfseo/internal/auth"
-	"github.com/klixpert/dfseo/internal/cli"
-	"github.com/klixpert/dfseo/internal/config"
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/httpclient"
-	"github.com/klixpert/dfseo/internal/pipeline"
-	"github.com/klixpert/dfseo/internal/tasks"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/auth"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cli"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/httpclient"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/pipeline"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/tasks"
 	"github.com/spf13/cobra"
 )
 

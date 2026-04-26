@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/klixpert/dfseo/internal/cache"
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cache"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 )
 
 // seedCacheBody writes a body+meta pair under the FR-018 layout so

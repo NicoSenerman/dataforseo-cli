@@ -12,9 +12,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/klixpert/dfseo/internal/config"
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/httpclient"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/httpclient"
 	"github.com/zalando/go-keyring"
 )
 

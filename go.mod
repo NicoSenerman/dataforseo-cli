@@ -1,4 +1,4 @@
-module github.com/klixpert/dfseo
+module github.com/KLIXPERT-io/dataforseo-cli
 
 go 1.25.0
 

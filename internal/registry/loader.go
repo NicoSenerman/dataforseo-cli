@@ -5,8 +5,8 @@ import (
 	"io/fs"
 	"strings"
 
-	"github.com/klixpert/dfseo/internal/errs"
-	registryfiles "github.com/klixpert/dfseo/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	registryfiles "github.com/KLIXPERT-io/dataforseo-cli/registry"
 	"gopkg.in/yaml.v3"
 )
 

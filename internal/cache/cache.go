@@ -44,8 +44,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/config"
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 )
 
 // Key is the opaque cache key (SHA-256 hex).

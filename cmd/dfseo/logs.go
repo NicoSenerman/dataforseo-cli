@@ -6,7 +6,7 @@ import (
 	"io"
 	"text/tabwriter"
 
-	"github.com/klixpert/dfseo/internal/logs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/logs"
 	"github.com/spf13/cobra"
 )
 

@@ -8,11 +8,11 @@ import (
 	"os"
 	"strings"
 
-	"github.com/klixpert/dfseo/internal/auth"
-	"github.com/klixpert/dfseo/internal/batch"
-	"github.com/klixpert/dfseo/internal/cache"
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/httpclient"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/auth"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/batch"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cache"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/httpclient"
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 )

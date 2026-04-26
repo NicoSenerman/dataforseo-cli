@@ -3,7 +3,7 @@ package openapigen
 import (
 	"strings"
 
-	"github.com/klixpert/dfseo/internal/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/registry"
 )
 
 // CuratedKey identifies an existing entry across regenerations. We key on

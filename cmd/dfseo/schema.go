@@ -14,8 +14,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/registry"
 	"github.com/spf13/cobra"
 )
 

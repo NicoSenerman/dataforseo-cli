@@ -5,9 +5,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/cache"
-	"github.com/klixpert/dfseo/internal/cli"
-	"github.com/klixpert/dfseo/internal/logs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cache"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cli"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/logs"
 	"github.com/spf13/cobra"
 )
 

@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/logs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/logs"
 )
 
 // cacheStateKey is the unexported context key carrying the (caller-known)

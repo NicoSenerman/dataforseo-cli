@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 )
 
 // Merge concatenates the result[] arrays from per-chunk DataForSEO envelopes

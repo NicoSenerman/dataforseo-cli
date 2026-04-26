@@ -2,7 +2,7 @@
 # install.sh — download and install the dfseo binary (FR-036).
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/klixpert/dfseo/main/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/KLIXPERT-io/dataforseo-cli/main/scripts/install.sh | sh
 #
 # Environment variables:
 #   DFSEO_VERSION    pin a specific tag (e.g. v0.4.2). Default: latest GitHub release.
@@ -12,14 +12,14 @@
 #                    GitHub Releases is used.
 #   DFSEO_INSTALL_DIR override install directory; default /usr/local/bin if root,
 #                     else $HOME/.local/bin.
-#   DFSEO_REPO       override "owner/repo"; default klixpert/dfseo.
+#   DFSEO_REPO       override "owner/repo"; default KLIXPERT-io/dataforseo-cli.
 #
 # This script is POSIX sh; it intentionally avoids bashisms so it works on
 # Alpine /bin/sh and similar minimal busybox shells. shellcheck-clean.
 
 set -eu
 
-REPO="${DFSEO_REPO:-klixpert/dfseo}"
+REPO="${DFSEO_REPO:-KLIXPERT-io/dataforseo-cli}"
 GITHUB_API="https://api.github.com/repos/${REPO}"
 GITHUB_DL="https://github.com/${REPO}/releases/download"
 

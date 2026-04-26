@@ -11,7 +11,7 @@ otherwise hand-roll `curl | jq` pipelines.
 ## Install
 
 ```
-curl -fsSL https://raw.githubusercontent.com/klixpert/dfseo/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/KLIXPERT-io/dataforseo-cli/main/scripts/install.sh | sh
 ```
 
 Detects OS/arch (darwin/linux/windows × amd64/arm64), downloads the matching

@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/registry"
 )
 
 // SamplesOptions configures one gen-samples run. The runner is a thin

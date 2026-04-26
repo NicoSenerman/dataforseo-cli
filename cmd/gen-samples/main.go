@@ -42,8 +42,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/openapigen"
-	"github.com/klixpert/dfseo/internal/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/openapigen"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/registry"
 )
 
 func main() {

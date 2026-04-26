@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 )
 
 // retrySchedule is the base backoff series (before jitter). 500ms → 1s → 2s,

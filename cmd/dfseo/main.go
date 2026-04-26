@@ -6,13 +6,13 @@ import (
 	"os"
 	"strings"
 
-	"github.com/klixpert/dfseo/internal/cache"
-	"github.com/klixpert/dfseo/internal/cli"
-	"github.com/klixpert/dfseo/internal/config"
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/logs"
-	"github.com/klixpert/dfseo/internal/pipeline"
-	"github.com/klixpert/dfseo/internal/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cache"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/cli"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/logs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/pipeline"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/registry"
 )
 
 func main() {

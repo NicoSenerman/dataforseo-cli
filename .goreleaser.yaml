@@ -31,7 +31,7 @@ builds:
       - goos: windows
         goarch: arm64
     ldflags:
-      - -s -w -X github.com/klixpert/dfseo/internal/version.Version=v{{ .Version }}
+      - -s -w -X github.com/KLIXPERT-io/dataforseo-cli/internal/version.Version=v{{ .Version }}
     mod_timestamp: "{{ .CommitTimestamp }}"
 
 archives:
@@ -62,7 +62,7 @@ changelog:
 
 release:
   github:
-    owner: klixpert
-    name: dfseo
+    owner: KLIXPERT-io
+    name: dataforseo-cli
   draft: false
   prerelease: auto

@@ -5,7 +5,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 )
 
 // DefaultConcurrency is the FR-030 baseline: 4 in-flight chunks. The

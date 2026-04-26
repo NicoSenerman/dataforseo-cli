@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/registry"
 )
 
 // TestMergePreservesCuratedFields verifies the central FR-003 contract: when

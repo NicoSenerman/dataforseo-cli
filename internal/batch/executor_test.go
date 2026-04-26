@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 )
 
 // TestRun_AllSuccess: every chunk succeeds, results come back in input order,

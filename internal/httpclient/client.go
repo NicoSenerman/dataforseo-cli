@@ -19,10 +19,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/config"
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/logs"
-	"github.com/klixpert/dfseo/internal/version"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/logs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/version"
 )
 
 // Credentials carries an HTTP-Basic login pair. Defined here (rather than

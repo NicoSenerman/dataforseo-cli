@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/klixpert/dfseo/internal/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/registry"
 )
 
 // deriveFlags produces a Flag slice from an OpenAPI operation. For POST

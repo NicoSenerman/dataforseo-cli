@@ -16,7 +16,7 @@ linters:
 
 linters-settings:
   goimports:
-    local-prefixes: github.com/klixpert/dfseo
+    local-prefixes: github.com/KLIXPERT-io/dataforseo-cli
 
 issues:
   exclude-use-default: false

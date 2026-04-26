@@ -13,13 +13,13 @@ Pick the path that fits your platform — every method delivers the same binary 
 ## macOS / Linux — one-liner
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/klixpert/dfseo/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/KLIXPERT-io/dataforseo-cli/main/scripts/install.sh | sh
 ```
 
 The installer detects your OS (`darwin` / `linux`) and architecture (`amd64` / `arm64`), downloads the matching binary plus `dfseo_<version>_checksums.txt`, verifies SHA-256, and installs to `/usr/local/bin/dfseo` if you're root or `$HOME/.local/bin/dfseo` otherwise. The final install path is the only thing on stdout, so programmatic callers can capture it:
 
 ```sh
-INSTALL_PATH=$(curl -fsSL https://raw.githubusercontent.com/klixpert/dfseo/main/scripts/install.sh | sh)
+INSTALL_PATH=$(curl -fsSL https://raw.githubusercontent.com/KLIXPERT-io/dataforseo-cli/main/scripts/install.sh | sh)
 ```
 
 ### Pin a version or override the install location
@@ -27,7 +27,7 @@ INSTALL_PATH=$(curl -fsSL https://raw.githubusercontent.com/klixpert/dfseo/main/
 ```sh
 DFSEO_VERSION=v0.5.0 \
 DFSEO_INSTALL_DIR="$HOME/bin" \
-  curl -fsSL https://raw.githubusercontent.com/klixpert/dfseo/main/scripts/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/KLIXPERT-io/dataforseo-cli/main/scripts/install.sh | sh
 ```
 
 ### Use a CDN mirror (R9 mitigation, PRD §11)
@@ -36,7 +36,7 @@ If GitHub Releases is blocked or slow, point the installer at a mirror that host
 
 ```sh
 DFSEO_MIRROR_URL=https://cdn.example.com/dfseo \
-  curl -fsSL https://raw.githubusercontent.com/klixpert/dfseo/main/scripts/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/KLIXPERT-io/dataforseo-cli/main/scripts/install.sh | sh
 ```
 
 The script appends `/dfseo_<version>_<os>_<arch>(.exe)?` and `/dfseo_<version>_checksums.txt` to the mirror base.
@@ -45,11 +45,11 @@ Run `sh install.sh --help` for the full env-var reference (`DFSEO_VERSION`, `DFS
 
 ## Windows — manual download
 
-There is no PowerShell installer yet. Grab `dfseo_<version>_windows_amd64.exe` and `dfseo_<version>_checksums.txt` from the [Releases page](https://github.com/klixpert/dfseo/releases/latest):
+There is no PowerShell installer yet. Grab `dfseo_<version>_windows_amd64.exe` and `dfseo_<version>_checksums.txt` from the [Releases page](https://github.com/KLIXPERT-io/dataforseo-cli/releases/latest):
 
 ```powershell
 $ver = '0.5.0'   # or your pinned version (without the leading v)
-$base = "https://github.com/klixpert/dfseo/releases/download/v$ver"
+$base = "https://github.com/KLIXPERT-io/dataforseo-cli/releases/download/v$ver"
 
 Invoke-WebRequest "$base/dfseo_${ver}_windows_amd64.exe" -OutFile dfseo.exe
 Invoke-WebRequest "$base/dfseo_${ver}_checksums.txt"     -OutFile checksums.txt
@@ -86,7 +86,7 @@ Verify, `chmod +x`, move onto your `$PATH`:
 
 ```sh
 ver=0.5.0
-base="https://github.com/klixpert/dfseo/releases/download/v${ver}"
+base="https://github.com/KLIXPERT-io/dataforseo-cli/releases/download/v${ver}"
 asset="dfseo_${ver}_linux_amd64"
 
 curl -fsSLO "${base}/${asset}"
@@ -100,7 +100,7 @@ sudo mv "${asset}" /usr/local/bin/dfseo
 ## With a Go toolchain
 
 ```sh
-go install github.com/klixpert/dfseo/cmd/dfseo@latest
+go install github.com/KLIXPERT-io/dataforseo-cli/cmd/dfseo@latest
 ```
 
 The binary lands in `$(go env GOBIN)` (or `$(go env GOPATH)/bin`). Note: this build does **not** embed the release tag — `dfseo version` will report `0.0.0-dev`, and built-in self-update is disabled until the binary is replaced via the install script or a release download.
@@ -110,8 +110,8 @@ Requires **Go 1.25+** (see `go.mod`).
 ## From source
 
 ```sh
-git clone https://github.com/klixpert/dfseo.git
-cd dfseo
+git clone https://github.com/KLIXPERT-io/dataforseo-cli.git
+cd dataforseo-cli
 make build           # local build → ./bin/dfseo, version stamped from `git describe`
 make release-snapshot   # full cross-platform build into ./dist (no publish)
 ```
@@ -145,7 +145,7 @@ Every release ships a single `dfseo_<version>_checksums.txt` covering all five b
 
 ```sh
 ver=0.5.0
-base="https://github.com/klixpert/dfseo/releases/download/v${ver}"
+base="https://github.com/KLIXPERT-io/dataforseo-cli/releases/download/v${ver}"
 
 curl -fsSLO "${base}/dfseo_${ver}_linux_amd64"
 curl -fsSLO "${base}/dfseo_${ver}_checksums.txt"

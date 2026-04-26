@@ -38,8 +38,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/version"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/version"
 	"github.com/spf13/cobra"
 )
 
@@ -47,7 +47,7 @@ const (
 	// updateRepo is the GitHub repo polled for releases. Not user-configurable
 	// at runtime — this is a build-time constant. If the project ever moves,
 	// bump this and ship a release that points at the new location.
-	updateRepo = "klixpert/dfseo"
+	updateRepo = "KLIXPERT-io/dataforseo-cli"
 
 	updateAPIBase = "https://api.github.com/repos/" + updateRepo
 	updateDLBase  = "https://github.com/" + updateRepo + "/releases/download"

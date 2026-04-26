@@ -40,8 +40,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/format"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/format"
 	"github.com/ohler55/ojg/jp"
 )
 

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/klixpert/dfseo/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 )
 
 // newStore returns a Store rooted in t.TempDir.

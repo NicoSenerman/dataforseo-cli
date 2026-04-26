@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/klixpert/dfseo/internal/errs"
-	"github.com/klixpert/dfseo/internal/registry"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
+	"github.com/KLIXPERT-io/dataforseo-cli/internal/registry"
 )
 
 // TestSchema_HappyPath_RealRegistry runs against the embedded registry and
