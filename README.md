@@ -8,6 +8,28 @@ credits. It is built for two kinds of consumers: LLM agents that need
 small, deterministic payloads, and CLI-native developers who would
 otherwise hand-roll `curl | jq` pipelines.
 
+## Why dfseo?
+
+DataForSEO already ships an official MCP server, and it works. The catch
+is response size: a single SERP or backlinks call can return tens of
+thousands of tokens of envelope, metadata, and list payload — enough to
+chew through an LLM's context window before the model has done any
+thinking. That's the gap `dfseo` was built to close.
+
+The CLI sits between you (or your agent) and the DataForSEO v3 API and
+trims the response down to what's actually useful: the envelope is
+stripped by default, output is emitted as TOON (~40–70% fewer tokens
+than JSON on these payloads), `--filter` lets you pull only the fields
+you need via JSONPath, `--summary` collapses long lists to aggregates,
+and on-disk caching means repeat queries and filter iterations cost
+zero credits and zero round-trips. The result is payloads small enough
+to hand to an LLM directly, and a workflow that's pleasant from a plain
+terminal too.
+
+Big thanks to the DataForSEO team for the API itself — the coverage and
+data quality are what make this whole ecosystem work. `dfseo` is a thin
+ergonomic wrapper on top of their excellent platform.
+
 ## Install
 
 ```
@@ -279,9 +301,19 @@ If you're pointing Claude / GPT / any other LLM at this CLI, point it at
 consumption guide covering discovery, filter construction, cache-aware
 iteration, and error branching.
 
+For Claude Code (and any harness that supports the Anthropic skills
+format), install the skill directly with:
+
+```
+npx skills add https://github.com/klixpert-io/dataforseo-cli --skill dfseo
+```
+
+That drops `SKILL.md` into your local skills directory so the agent
+loads it automatically — no copy/paste required.
+
 ## License
 
-TBD.
+Licensed under the [Apache License 2.0](./LICENSE).
 
 ## Troubleshooting
 
