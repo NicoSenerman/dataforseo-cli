@@ -136,7 +136,14 @@ entries:
     method: POST
     mode: live
     description: Expand 1-200 seed keywords into a ranked list of related keyword ideas.
-    help_text: "Takes up to 200 seed keywords and returns the broader keyword universe\naround them — variants, modifiers, and semantically-related queries with\nfull metrics (volume, CPC, competition, difficulty).\n\nUse for topic research and content planning. Use `--page-size` for\nupstream pagination; `--limit` truncates display. Combine with --filters\nand --order-by to slice the universe DataForSEO-side.\n"
+    help_text: |
+      Takes up to 200 seed keywords and returns the broader keyword universe
+      around them — variants, modifiers, and semantically-related queries with
+      full metrics (volume, CPC, competition, difficulty).
+
+      Use for topic research and content planning. Use `--page-size` for
+      upstream pagination; `--limit` truncates display. Combine with --filters
+      and --order-by to slice the universe DataForSEO-side.
     credit_cost: ~$0.01 base + $0.0001 per returned row (confirm in your DataForSEO plan)
     example: |
       dfseo labs google keyword-ideas live \
