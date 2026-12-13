@@ -2,14 +2,29 @@ package auth
 
 import (
 	"context"
+	"encoding/base64"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
 	"github.com/KLIXPERT-io/dataforseo-cli/internal/errs"
 	"github.com/zalando/go-keyring"
 )
+
+func clearAuthEnv(t *testing.T) {
+	t.Helper()
+	t.Setenv(EnvLogin, "")
+	t.Setenv(EnvPassword, "")
+	t.Setenv(EnvAltLogin, "")
+	t.Setenv(EnvAltUsername, "")
+	t.Setenv(EnvAltPassword, "")
+	t.Setenv(EnvAltAuthBase64, "")
+	t.Setenv(EnvSecretsFile, "")
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+}
 
 func newTestCfg() *config.Config {
 	return config.Default()
@@ -52,8 +67,7 @@ func TestLoadIncompleteEnvIsFatal(t *testing.T) {
 
 func TestLoadFromKeychain(t *testing.T) {
 	keyring.MockInit()
-	t.Setenv(EnvLogin, "")
-	t.Setenv(EnvPassword, "")
+	clearAuthEnv(t)
 
 	cfg := newTestCfg()
 	if err := Store(cfg, Credentials{Login: "bob@example.com", Password: "s3cret"}); err != nil {
@@ -74,8 +88,7 @@ func TestLoadFromKeychain(t *testing.T) {
 
 func TestLoadReturnsNoneWhenNothingConfigured(t *testing.T) {
 	keyring.MockInit()
-	t.Setenv(EnvLogin, "")
-	t.Setenv(EnvPassword, "")
+	clearAuthEnv(t)
 
 	_, src, err := Load(newTestCfg())
 	if err == nil {
@@ -87,6 +100,67 @@ func TestLoadReturnsNoneWhenNothingConfigured(t *testing.T) {
 	e, ok := errs.AsDfseoError(err)
 	if !ok || e.Kind != errs.KindAuth {
 		t.Fatalf("expected KindAuth error, got %v", err)
+	}
+}
+
+func TestLoadFromDataForSEOAltEnv(t *testing.T) {
+	keyring.MockInit()
+	clearAuthEnv(t)
+	t.Setenv(EnvAltLogin, "alt@example.com")
+	t.Setenv(EnvAltPassword, "altpass")
+
+	creds, src, err := Load(newTestCfg())
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if src != SourceEnv {
+		t.Errorf("source = %s, want env", src)
+	}
+	if creds.Login != "alt@example.com" || creds.Password != "altpass" {
+		t.Errorf("creds mismatch: %+v", creds)
+	}
+}
+
+func TestLoadFromBase64Env(t *testing.T) {
+	keyring.MockInit()
+	clearAuthEnv(t)
+	t.Setenv(EnvAltAuthBase64, base64.StdEncoding.EncodeToString([]byte("b64user:b64pass")))
+
+	creds, src, err := Load(newTestCfg())
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if src != SourceEnv {
+		t.Errorf("source = %s, want env", src)
+	}
+	if creds.Login != "b64user" || creds.Password != "b64pass" {
+		t.Errorf("creds mismatch: %+v", creds)
+	}
+}
+
+func TestLoadFromEnvFileFallback(t *testing.T) {
+	keyring.MockInit()
+	clearAuthEnv(t)
+	xdg := t.TempDir()
+	t.Setenv("XDG_CONFIG_HOME", xdg)
+	envDir := filepath.Join(xdg, "environment.d")
+	if err := os.MkdirAll(envDir, 0o700); err != nil {
+		t.Fatalf("mkdir: %v", err)
+	}
+	content := "# comment\nDATAFORSEO_LOGIN=fileuser\nDATAFORSEO_PASSWORD=filepass\n"
+	if err := os.WriteFile(filepath.Join(envDir, "pi-secrets.env"), []byte(content), 0o600); err != nil {
+		t.Fatalf("write: %v", err)
+	}
+
+	creds, src, err := Load(newTestCfg())
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if src != SourceEnvFile {
+		t.Errorf("source = %s, want envfile", src)
+	}
+	if creds.Login != "fileuser" || creds.Password != "filepass" {
+		t.Errorf("creds mismatch: %+v", creds)
 	}
 }
 

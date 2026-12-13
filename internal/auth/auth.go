@@ -6,10 +6,13 @@
 package auth
 
 import (
+	"bufio"
 	"context"
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/KLIXPERT-io/dataforseo-cli/internal/config"
@@ -18,10 +21,15 @@ import (
 	"github.com/zalando/go-keyring"
 )
 
-// Env var names consumed by Load (FR-008).
+// Env var names consumed by Load (FR-008 + standard DataForSEO aliases).
 const (
-	EnvLogin    = "DFSEO_LOGIN"
-	EnvPassword = "DFSEO_PASSWORD"
+	EnvLogin          = "DFSEO_LOGIN"
+	EnvPassword       = "DFSEO_PASSWORD"
+	EnvAltLogin       = "DATAFORSEO_LOGIN"
+	EnvAltUsername    = "DATAFORSEO_USERNAME"
+	EnvAltPassword    = "DATAFORSEO_PASSWORD"
+	EnvAltAuthBase64  = "DATAFORSEO_AUTH_BASE64"
+	EnvSecretsFile    = "DFSEO_ENV_FILE"
 )
 
 // Source identifies where a Credentials instance came from. Useful for
@@ -30,6 +38,7 @@ type Source string
 
 const (
 	SourceEnv      Source = "env"
+	SourceEnvFile  Source = "envfile"
 	SourceKeychain Source = "keychain"
 	SourceNone     Source = "none"
 )
@@ -42,41 +51,140 @@ const (
 // construction (Credentials{Login, Password}) and struct comparison.
 type Credentials = httpclient.Credentials
 
-// Load returns credentials using the FR-008 precedence rule:
+// Load returns credentials using the precedence rule:
 //  1. env DFSEO_LOGIN + DFSEO_PASSWORD (both required as a pair)
-//  2. OS keychain keys named by cfg.CredentialsRefEmailKey / PassKey under cfg.KeychainRef
-//  3. else: return SourceNone + NewAuth(0, ...)
+//  2. env DATAFORSEO_LOGIN (or DATAFORSEO_USERNAME) + DATAFORSEO_PASSWORD,
+//     or DATAFORSEO_AUTH_BASE64 (base64 "login:password")
+//  3. OS keychain keys named by cfg.CredentialsRefEmailKey / PassKey under cfg.KeychainRef
+//  4. Headless secrets file ($DFSEO_ENV_FILE or $XDG_CONFIG_HOME/environment.d/pi-secrets.env)
+//  5. else: return SourceNone + NewAuth(0, ...)
 //
 // One env var set without the other is a fatal "incomplete creds" error — we
 // refuse to silently fall through to the keychain because the user likely meant
 // env-only and is missing one half.
 func Load(cfg *config.Config) (Credentials, Source, error) {
-	envLogin := os.Getenv(EnvLogin)
-	envPass := os.Getenv(EnvPassword)
-
-	switch {
-	case envLogin != "" && envPass != "":
-		return Credentials{Login: envLogin, Password: envPass}, SourceEnv, nil
-	case envLogin != "" || envPass != "":
-		return Credentials{}, SourceNone, errs.NewAuth(0,
-			fmt.Sprintf("incomplete env credentials: both %s and %s must be set", EnvLogin, EnvPassword))
+	if creds, ok, err := loadFromLookup(os.Getenv); err != nil {
+		return Credentials{}, SourceNone, err
+	} else if ok {
+		return creds, SourceEnv, nil
 	}
 
 	login, loginErr := keyring.Get(cfg.KeychainRef, cfg.CredentialsRefEmailKey)
 	pass, passErr := keyring.Get(cfg.KeychainRef, cfg.CredentialsRefPassKey)
 
+	if loginErr == nil && passErr == nil {
+		return Credentials{Login: login, Password: pass}, SourceKeychain, nil
+	}
+
+	// Headless fallback: check configured env file (e.g. ~/.config/environment.d/pi-secrets.env)
+	// before failing on missing/unavailable OS keychain.
+	if creds, ok, err := loadFromEnvFile(); err != nil {
+		return Credentials{}, SourceNone, err
+	} else if ok {
+		return creds, SourceEnvFile, nil
+	}
+
 	if isKeyringMissing(loginErr) && isKeyringMissing(passErr) {
 		return Credentials{}, SourceNone, errs.NewAuth(0,
-			"no credentials configured — run 'dfseo init'")
+			"no credentials configured — run 'dfseo init' or set DFSEO_LOGIN/DFSEO_PASSWORD (or DATAFORSEO_LOGIN/DATAFORSEO_PASSWORD)")
 	}
 	if loginErr != nil {
 		return Credentials{}, SourceNone, keychainErr("read login", loginErr)
 	}
-	if passErr != nil {
-		return Credentials{}, SourceNone, keychainErr("read password", passErr)
+	return Credentials{}, SourceNone, keychainErr("read password", passErr)
+}
+
+func loadFromLookup(lookup func(string) string) (Credentials, bool, error) {
+	// 1. Canonical DFSEO_* pair (strict half-set check preserved).
+	dfLogin := strings.TrimSpace(lookup(EnvLogin))
+	dfPass := strings.TrimSpace(lookup(EnvPassword))
+	switch {
+	case dfLogin != "" && dfPass != "":
+		return Credentials{Login: dfLogin, Password: dfPass}, true, nil
+	case dfLogin != "" || dfPass != "":
+		return Credentials{}, false, errs.NewAuth(0,
+			fmt.Sprintf("incomplete env credentials: both %s and %s must be set", EnvLogin, EnvPassword))
 	}
 
-	return Credentials{Login: login, Password: pass}, SourceKeychain, nil
+	// 2. Standard DATAFORSEO_* aliases.
+	altLogin := strings.TrimSpace(lookup(EnvAltLogin))
+	if altLogin == "" {
+		altLogin = strings.TrimSpace(lookup(EnvAltUsername))
+	}
+	altPass := strings.TrimSpace(lookup(EnvAltPassword))
+	switch {
+	case altLogin != "" && altPass != "":
+		return Credentials{Login: altLogin, Password: altPass}, true, nil
+	case altLogin != "" || altPass != "":
+		return Credentials{}, false, errs.NewAuth(0,
+			fmt.Sprintf("incomplete env credentials: both %s (or %s) and %s must be set", EnvAltLogin, EnvAltUsername, EnvAltPassword))
+	}
+
+	// 3. Base64 "login:password" alias.
+	if b64 := strings.TrimSpace(lookup(EnvAltAuthBase64)); b64 != "" {
+		raw, err := base64.StdEncoding.DecodeString(b64)
+		if err != nil {
+			return Credentials{}, false, errs.NewAuth(0,
+				fmt.Sprintf("invalid %s: %v", EnvAltAuthBase64, err))
+		}
+		l, p, ok := strings.Cut(string(raw), ":")
+		if !ok || strings.TrimSpace(l) == "" || strings.TrimSpace(p) == "" {
+			return Credentials{}, false, errs.NewAuth(0,
+				fmt.Sprintf("invalid %s: expected base64(login:password)", EnvAltAuthBase64))
+		}
+		return Credentials{Login: strings.TrimSpace(l), Password: strings.TrimSpace(p)}, true, nil
+	}
+
+	return Credentials{}, false, nil
+}
+
+func defaultSecretsFilePath() string {
+	if explicit := strings.TrimSpace(os.Getenv(EnvSecretsFile)); explicit != "" {
+		return explicit
+	}
+	if xdg := strings.TrimSpace(os.Getenv("XDG_CONFIG_HOME")); xdg != "" {
+		return filepath.Join(xdg, "environment.d", "pi-secrets.env")
+	}
+	home, err := os.UserHomeDir()
+	if err != nil || home == "" {
+		return ""
+	}
+	return filepath.Join(home, ".config", "environment.d", "pi-secrets.env")
+}
+
+func loadFromEnvFile() (Credentials, bool, error) {
+	path := defaultSecretsFilePath()
+	if path == "" {
+		return Credentials{}, false, nil
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return Credentials{}, false, nil
+	}
+	defer f.Close()
+
+	kv := map[string]string{}
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		line := strings.TrimSpace(sc.Text())
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		line = strings.TrimPrefix(line, "export ")
+		k, v, ok := strings.Cut(line, "=")
+		if !ok {
+			continue
+		}
+		k = strings.TrimSpace(k)
+		v = strings.Trim(strings.TrimSpace(v), `"'`)
+		if k != "" {
+			kv[k] = v
+		}
+	}
+	if err := sc.Err(); err != nil {
+		return Credentials{}, false, nil
+	}
+	return loadFromLookup(func(k string) string { return kv[k] })
 }
 
 // Store persists creds to the OS keychain under cfg.KeychainRef. No config
